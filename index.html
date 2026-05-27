@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Agent Kit: 24 AI Agent chuyên biệt trong Claude Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================
+   SEO Agent Kit — landing page styles
+   =========================================================== */
+:root {
+  --bg:        oklch(0.13 0.01 240);
+  --bg-2:      oklch(0.155 0.012 240);
+  --surface:  oklch(0.18 0.013 240);
+  --surface-2:oklch(0.215 0.014 240);
+  --border:    oklch(0.27 0.014 240);
+  --border-2:  oklch(0.34 0.016 240);
+  --text:      oklch(0.97 0.005 240);
+  --text-dim:  oklch(0.78 0.008 240);
+  --text-mute: oklch(0.6  0.012 240);
+  --lime:      oklch(0.88 0.2 130);
+  --lime-dim:  oklch(0.78 0.16 130);
+  --lime-deep: oklch(0.55 0.18 132);
+  --violet:    oklch(0.72 0.22 290);
+  --violet-dim:oklch(0.58 0.2  290);
+  --amber:     oklch(0.83 0.16 70);
+  --red:       oklch(0.72 0.2 28);
+  --f-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, monospace;
+  --f-body:    "Inter", ui-sans-serif, system-ui, sans-serif;
+  --r-sm: 8px; --r: 14px; --r-lg: 22px; --r-xl: 32px;
+  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.06) inset, 0 10px 30px -10px oklch(0 0 0 / 0.6);
+  --glow-lime:   0 0 0 1px oklch(0.88 0.2 130 / 0.4), 0 0 40px -6px oklch(0.88 0.2 130 / 0.5);
+  --glow-violet: 0 0 0 1px oklch(0.72 0.22 290 / 0.45), 0 0 60px -10px oklch(0.72 0.22 290 / 0.55);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: var(--f-body);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+::selection { background: var(--lime); color: oklch(0.13 0.01 240); }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+.bg-field {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 600px at 15% -10%, oklch(0.72 0.22 290 / 0.18), transparent 60%),
+    radial-gradient(700px 500px at 95% 5%,  oklch(0.88 0.2 130 / 0.12), transparent 60%),
+    radial-gradient(1200px 800px at 50% 110%, oklch(0.72 0.22 290 / 0.10), transparent 60%);
+}
+.bg-grid {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(1200px 800px at 50% 30%, black, transparent 75%);
+}
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px);
+  background: oklch(0.13 0.01 240 / 0.72);
+  border-bottom: 1px solid oklch(1 0 0 / 0.06);
+}
+.nav .row { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 600; letter-spacing: -0.01em; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--lime), var(--lime-deep));
+  position: relative; box-shadow: var(--glow-lime);
+}
+.brand-mark::after {
+  content: ">_"; position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--f-mono); font-size: 12px; font-weight: 700;
+  color: oklch(0.13 0.01 240);
+}
+.brand-name { font-size: 18px; }
+.brand-name b { color: var(--lime); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 14px; color: var(--text-dim); transition: color .2s ease; }
+.nav-links a:hover { color: var(--text); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: 10px;
+  font-family: var(--f-display); font-weight: 500; font-size: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer; transition: all .2s ease;
+  position: relative;
+}
+.btn:hover { border-color: var(--border-2); transform: translateY(-1px); }
+.btn .arrow { transition: transform .2s ease; }
+.btn:hover .arrow { transform: translateX(3px); }
+.btn-primary {
+  background: linear-gradient(180deg, var(--lime), var(--lime-dim));
+  color: oklch(0.13 0.01 240);
+  border-color: oklch(0.95 0.18 130);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px oklch(0.95 0.2 130 / 0.6), 0 0 24px -4px oklch(0.88 0.2 130 / 0.6), 0 10px 28px -10px oklch(0.88 0.2 130 / 0.8);
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 0 0 1px oklch(0.95 0.2 130 / 0.8), 0 0 36px -2px oklch(0.88 0.2 130 / 0.8), 0 14px 36px -10px oklch(0.88 0.2 130 / 0.9);
+}
+.btn-ghost { background: transparent; }
+.btn-lg { padding: 16px 24px; font-size: 16px; border-radius: 12px; }
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px;
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.02em;
+  background: oklch(1 0 0 / 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.pill .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lime); box-shadow: 0 0 10px var(--lime);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.7); } }
+
+/* Hero */
+.hero { padding: 80px 0 60px; position: relative; }
+.hero h1 {
+  font-family: var(--f-display);
+  font-size: clamp(44px, 6vw, 84px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 20px 0 24px;
+  max-width: 980px;
+  text-wrap: balance;
+}
+.hero h1 .grad {
+  background: linear-gradient(180deg, var(--lime) 0%, var(--lime-deep) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero h1 .accent { color: var(--violet); }
+.hero p.lede { font-size: 19px; line-height: 1.55; max-width: 700px; color: var(--text-dim); margin: 0 0 36px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-meta {
+  margin-top: 36px; display: flex; gap: 36px; flex-wrap: wrap;
+  color: var(--text-mute); font-size: 13px; font-family: var(--f-mono);
+}
+.hero-meta b { color: var(--text); font-weight: 500; }
+
+/* Terminal */
+.term-wrap { margin-top: 72px; position: relative; }
+.term-wrap::before {
+  content: ""; position: absolute; inset: -40px -20px;
+  background: radial-gradient(50% 60% at 50% 30%, oklch(0.88 0.2 130 / 0.18), transparent 70%);
+  filter: blur(20px); z-index: -1;
+}
+.terminal {
+  background: oklch(0.105 0.01 240);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 0 oklch(1 0 0 / 0.08) inset, 0 40px 80px -30px oklch(0 0 0 / 0.8), 0 0 0 1px oklch(0.88 0.2 130 / 0.08);
+  overflow: hidden; font-family: var(--f-mono);
+}
+.term-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  background: oklch(0.155 0.01 240);
+}
+.term-dots { display: flex; gap: 6px; }
+.term-dots span { width: 11px; height: 11px; border-radius: 50%; }
+.term-dots span:nth-child(1) { background: oklch(0.7 0.18 28); }
+.term-dots span:nth-child(2) { background: oklch(0.82 0.16 70); }
+.term-dots span:nth-child(3) { background: oklch(0.78 0.18 145); }
+.term-title { font-family: var(--f-mono); font-size: 12px; color: var(--text-mute); margin-left: 8px; }
+.term-tabs { margin-left: auto; display: flex; gap: 4px; }
+.term-tab { font-family: var(--f-mono); font-size: 11px; color: var(--text-mute); padding: 4px 10px; border-radius: 6px; }
+.term-tab.active { background: oklch(1 0 0 / 0.06); color: var(--text-dim); }
+.term-body {
+  padding: 28px 28px 36px; font-size: 14px; line-height: 1.75;
+  height: 480px; max-height: 480px; overflow: hidden;
+  color: var(--text-dim); position: relative;
+}
+.term-body::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60px;
+  background: linear-gradient(to top, transparent, oklch(0.105 0.01 240));
+  pointer-events: none;
+}
+@media (max-width: 980px) { .term-body { height: 360px; max-height: 360px; } }
+.term-line { white-space: pre-wrap; word-break: break-word; }
+.term-prompt { color: var(--lime); }
+.term-prompt::before { content: "user@claude-code "; color: var(--violet); font-weight: 500; }
+.term-prompt::after { content: " ➜  "; color: var(--text-mute); }
+.term-cmd { color: var(--text); font-weight: 500; }
+.term-flag { color: var(--amber); }
+.term-str  { color: oklch(0.85 0.14 200); }
+.term-c    { color: var(--text-mute); }
+.term-ok   { color: var(--lime); }
+.term-warn { color: var(--amber); }
+.term-info { color: oklch(0.8 0.12 230); }
+.term-h    { color: var(--violet); }
+.term-spacer { height: 8px; }
+.cursor {
+  display: inline-block; width: 9px; height: 16px;
+  background: var(--lime); vertical-align: -2px; margin-left: 2px;
+  animation: blink 1s steps(1) infinite; box-shadow: 0 0 8px var(--lime);
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Section scaffolding */
+.section { padding: 120px 0; position: relative; }
+.section-head { max-width: 760px; margin: 0 auto 64px; text-align: center; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--lime); margin-bottom: 18px;
+}
+.section-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--lime); display: inline-block; }
+.section-eyebrow::after  { content: ""; width: 24px; height: 1px; background: var(--lime); display: inline-block; }
+.section-title {
+  font-family: var(--f-display); font-weight: 600;
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -0.025em; line-height: 1.08;
+  margin: 0 0 18px; text-wrap: balance;
+}
+.section-sub { color: var(--text-dim); font-size: 17px; margin: 0; text-wrap: balance; }
+
+/* Before/After */
+.compare-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: stretch; }
+.compare-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 36px; position: relative; overflow: hidden;
+}
+.compare-card.before { background: oklch(0.16 0.012 28 / 0.5); border-color: oklch(0.4 0.12 28 / 0.5); }
+.compare-card.after  {
+  background: linear-gradient(180deg, oklch(0.2 0.05 130 / 0.4), oklch(0.16 0.02 240));
+  border-color: oklch(0.5 0.15 130 / 0.5);
+  box-shadow: 0 0 60px -20px oklch(0.88 0.2 130 / 0.4);
+}
+.compare-label { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+.compare-card.before .compare-label { color: var(--red); }
+.compare-card.after  .compare-label { color: var(--lime); }
+.compare-time {
+  font-family: var(--f-display); font-weight: 600;
+  font-size: 64px; letter-spacing: -0.03em; line-height: 1; margin: 6px 0 18px;
+}
+.compare-card.after .compare-time { color: var(--lime); }
+.compare-time small { font-size: 22px; color: var(--text-mute); font-weight: 400; margin-left: 6px; }
+.compare-desc { color: var(--text-dim); margin: 0 0 24px; }
+.compare-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.compare-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--text-dim); }
+.compare-list .ico {
+  width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+  display: grid; place-items: center;
+  font-family: var(--f-mono); font-weight: 700; font-size: 11px; border-radius: 50%;
+}
+.compare-card.before .ico { background: oklch(0.3 0.12 28); color: var(--red); }
+.compare-card.after  .ico { background: oklch(0.3 0.15 130); color: var(--lime); }
+.compare-arrow {
+  align-self: center; display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--border-2);
+  font-family: var(--f-mono); font-size: 22px; color: var(--lime);
+  box-shadow: var(--glow-lime);
+}
+
+/* Agent grid */
+.agents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 32px 28px 28px;
+  position: relative; transform-style: preserve-3d;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  will-change: transform;
+}
+.cat-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(400px 200px at var(--mx, 50%) var(--my, 0%), oklch(0.88 0.2 130 / 0.08), transparent 70%);
+  opacity: 0; transition: opacity .25s ease;
+}
+.cat-card:hover { border-color: var(--border-2); }
+.cat-card:hover::before { opacity: 1; }
+.cat-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.cat-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: oklch(1 0 0 / 0.04); border: 1px solid var(--border);
+  font-family: var(--f-mono); font-weight: 700; color: var(--lime);
+}
+.cat-title { font-family: var(--f-display); font-weight: 600; font-size: 20px; letter-spacing: -0.01em; margin: 0; }
+.cat-sub { color: var(--text-mute); font-size: 13px; margin: 4px 0 0; font-family: var(--f-mono); }
+.cat-list {
+  list-style: none; padding: 24px 0 0; margin: 22px 0 0; border-top: 1px dashed var(--border);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.cat-list li { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.cat-list .ag-name { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.cat-list .ag-emoji { font-size: 16px; }
+.cat-list .ag-slash { font-family: var(--f-mono); font-size: 12px; color: var(--lime); }
+.cat-list .ag-tag {
+  font-family: var(--f-mono); font-size: 11px;
+  padding: 3px 8px; border-radius: 999px;
+  background: oklch(1 0 0 / 0.04); color: var(--text-mute);
+  border: 1px solid var(--border);
+}
+
+/* Agent accordion grid (merged agents+skills) */
+.agent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.agent-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden; transition: border-color .25s ease;
+}
+.agent-item.open { border-color: oklch(0.6 0.18 130 / 0.4); }
+.agent-q {
+  width: 100%; text-align: left; background: transparent; border: 0;
+  padding: 14px 16px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+}
+.agent-num {
+  font-family: var(--f-mono); font-size: 10px; color: var(--lime); flex-shrink: 0;
+  background: oklch(0.3 0.15 130 / 0.15); padding: 2px 6px; border-radius: 4px; margin-top: 1px;
+}
+.agent-info { flex: 1; min-width: 0; }
+.agent-name { font-family: var(--f-display); font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+.agent-cmd { font-family: var(--f-mono); font-size: 11px; color: var(--lime); margin-top: 3px; }
+.agent-chev {
+  width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border);
+  display: grid; place-items: center; font-size: 11px; color: var(--text-dim);
+  flex-shrink: 0; transition: transform .25s, background .25s; font-family: var(--f-mono); margin-top: 1px;
+}
+.agent-item.open .agent-chev { transform: rotate(45deg); background: var(--lime); color: oklch(0.13 0.01 240); border-color: var(--lime); }
+.agent-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.agent-item.open .agent-body { max-height: 800px; }
+.agent-srow { display: flex; gap: 10px; align-items: flex-start; padding: 9px 14px; border-top: 1px solid var(--border); }
+.agent-stag {
+  font-family: var(--f-mono); font-size: 10px; color: var(--lime);
+  background: oklch(0.3 0.15 130 / 0.15); padding: 2px 7px; border-radius: 4px;
+  flex-shrink: 0; white-space: nowrap; margin-top: 1px;
+}
+.agent-sdesc { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+/* Stats */
+.stats-band {
+  margin: 40px 0; padding: 80px 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: radial-gradient(800px 300px at 50% 50%, oklch(0.88 0.2 130 / 0.07), transparent 70%), oklch(0.14 0.012 240);
+  position: relative;
+}
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.stat { padding: 0 32px; text-align: left; position: relative; }
+.stat + .stat::before { content: ""; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px; background: var(--border); }
+.stat .big {
+  font-family: var(--f-display); font-weight: 600;
+  font-size: clamp(56px, 7vw, 96px); line-height: 0.95; letter-spacing: -0.04em;
+  background: linear-gradient(180deg, var(--text) 0%, oklch(0.78 0.005 240) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat .big .unit { color: var(--lime); font-size: 0.55em; margin-left: 4px; -webkit-text-fill-color: var(--lime); }
+.stat .lbl { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-mute); margin-top: 12px; }
+.stat .sub { font-size: 14px; color: var(--text-dim); margin-top: 6px; }
+
+/* Pricing */
+.price-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 36px 32px; position: relative; display: flex; flex-direction: column;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.price-card.featured {
+  background: linear-gradient(180deg, oklch(0.2 0.04 130 / 0.4), var(--surface));
+  border-color: oklch(0.6 0.18 130 / 0.5);
+  box-shadow: 0 0 60px -20px oklch(0.88 0.2 130 / 0.4);
+}
+.price-tag {
+  position: absolute; top: -12px; left: 32px;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em;
+  padding: 5px 12px; border-radius: 999px; text-transform: uppercase;
+  background: var(--lime); color: oklch(0.13 0.01 240); font-weight: 600;
+  box-shadow: 0 0 20px -4px var(--lime);
+}
+.price-name { font-family: var(--f-display); font-weight: 600; font-size: 20px; margin: 0 0 6px; }
+.price-desc { color: var(--text-mute); font-size: 13px; margin: 0 0 28px; }
+.price-amt { display: flex; align-items: baseline; gap: 4px; font-family: var(--f-display); margin-bottom: 4px; }
+.price-amt .num { font-size: 52px; font-weight: 600; letter-spacing: -0.03em; }
+.price-amt .cur { font-size: 18px; color: var(--text-mute); }
+.price-period { color: var(--text-mute); font-size: 13px; font-family: var(--f-mono); margin-bottom: 28px; }
+.price-list { list-style: none; padding: 0; margin: 0 0 32px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.price-list li { display: flex; gap: 12px; font-size: 14px; color: var(--text-dim); align-items: flex-start; }
+.price-list .check {
+  width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: oklch(0.3 0.15 130); color: var(--lime);
+  font-family: var(--f-mono); font-weight: 700; font-size: 11px;
+}
+.price-cta { margin-top: auto; }
+.price-cta .btn { width: 100%; justify-content: center; }
+
+/* Testimonials */
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 32px 28px; display: flex; flex-direction: column;
+  transition: transform .25s ease, border-color .25s ease;
+  will-change: transform; transform-style: preserve-3d;
+}
+.testi-quote { color: var(--text); font-size: 16px; line-height: 1.6; flex: 1; margin: 0 0 24px; }
+.testi-quote::before { content: "“"; font-family: var(--f-display); font-size: 48px; line-height: 0; color: var(--lime); margin-right: 4px; vertical-align: -20px; }
+.testi-by { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--f-display); font-weight: 600; font-size: 14px;
+  background: linear-gradient(135deg, var(--violet), var(--violet-dim)); color: var(--text);
+}
+.testi-avatar.lime { background: linear-gradient(135deg, var(--lime), var(--lime-deep)); color: oklch(0.13 0.01 240); }
+.testi-avatar.amber { background: linear-gradient(135deg, var(--amber), oklch(0.6 0.15 50)); color: oklch(0.13 0.01 240); }
+.testi-name { font-weight: 600; font-size: 14px; }
+.testi-role { color: var(--text-mute); font-size: 12px; font-family: var(--f-mono); }
+.testi-metric {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 6px 10px; border-radius: 8px;
+  background: oklch(0.3 0.15 130 / 0.2); border: 1px solid oklch(0.5 0.15 130 / 0.3);
+  color: var(--lime); font-family: var(--f-mono); font-size: 12px;
+  margin-bottom: 16px; align-self: flex-start;
+}
+.testi-metric b { font-size: 16px; font-weight: 600; }
+
+/* FAQ */
+.faq { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden; transition: border-color .25s ease;
+}
+.faq-item.open { border-color: oklch(0.6 0.18 130 / 0.4); }
+.faq-q {
+  width: 100%; text-align: left; background: transparent; border: 0;
+  color: var(--text); padding: 22px 24px;
+  font-family: var(--f-display); font-size: 17px; font-weight: 500;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.faq-q .ix { font-family: var(--f-mono); font-size: 12px; color: var(--text-mute); margin-right: 8px; }
+.faq-q .chev {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: oklch(1 0 0 / 0.04); border: 1px solid var(--border);
+  transition: transform .25s ease, background .25s ease;
+  flex-shrink: 0; color: var(--text-dim); font-family: var(--f-mono);
+}
+.faq-item.open .chev { transform: rotate(45deg); background: var(--lime); color: oklch(0.13 0.01 240); border-color: var(--lime); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; color: var(--text-dim); }
+.faq-a .inner { padding: 0 24px 24px; font-size: 15px; line-height: 1.65; }
+.faq-item.open .faq-a { max-height: 400px; }
+
+/* Final CTA */
+.cta-final { position: relative; padding: 120px 0; text-align: center; overflow: hidden; }
+.cta-final::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(600px 360px at 50% 0%, oklch(0.88 0.2 130 / 0.25), transparent 65%),
+              radial-gradient(800px 500px at 50% 110%, oklch(0.72 0.22 290 / 0.2), transparent 60%);
+}
+.cta-final h2 {
+  font-family: var(--f-display); font-weight: 600;
+  font-size: clamp(40px, 5.5vw, 76px);
+  letter-spacing: -0.035em; line-height: 1.04;
+  margin: 0 0 24px; max-width: 920px; margin-left: auto; margin-right: auto;
+  text-wrap: balance;
+}
+.cta-final p { color: var(--text-dim); font-size: 18px; max-width: 600px; margin: 0 auto 36px; }
+.cta-meta-bar { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 28px; color: var(--text-mute); font-size: 13px; font-family: var(--f-mono); }
+.mid-cta { text-align: center; padding: 16px 0 56px; }
+.mid-cta-note { color: var(--text-mute); font-size: 12px; font-family: var(--f-mono); margin: 12px 0 0; }
+.cta-ps {
+  max-width: 640px; margin: 60px auto 0; padding: 24px 28px;
+  background: oklch(1 0 0 / 0.025); border: 1px solid var(--border);
+  border-left: 3px solid var(--lime); border-radius: 0 var(--r) var(--r) 0;
+  font-size: 15px; color: var(--text-dim); line-height: 1.65; text-align: left;
+}
+
+/* Footer */
+.foot {
+  border-top: 1px solid var(--border); padding: 48px 0;
+  color: var(--text-mute); font-size: 13px;
+}
+.foot .links { display: flex; gap: 24px; font-family: var(--f-mono); }
+.foot .links a:hover { color: var(--text); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .08s; }
+.reveal[data-delay="2"] { transition-delay: .16s; }
+.reveal[data-delay="3"] { transition-delay: .24s; }
+.reveal[data-delay="4"] { transition-delay: .32s; }
+.reveal[data-delay="5"] { transition-delay: .4s; }
+
+/* =========================================================
+   NEW SECTION STYLES
+   ========================================================= */
+
+/* Pain grid */
+.pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.pain-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 28px; transition: border-color .25s ease;
+}
+.pain-card:hover { border-color: var(--border-2); }
+.pain-icon { font-size: 22px; flex-shrink: 0; line-height: 1; }
+.pain-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.pain-title { font-family: var(--f-display); font-weight: 600; font-size: 17px; color: var(--text); margin: 0; letter-spacing: -0.01em; }
+.pain-text { color: var(--text-dim); font-size: 14px; line-height: 1.65; margin: 0; }
+
+/* Who grid */
+.who-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.who-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 28px; transition: border-color .25s ease; position: relative; overflow: hidden;
+}
+.who-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(400px 200px at var(--mx, 50%) var(--my, 0%), oklch(0.72 0.22 290 / 0.06), transparent 70%);
+  opacity: 0; transition: opacity .25s ease;
+}
+.who-card:hover { border-color: var(--border-2); }
+.who-card:hover::before { opacity: 1; }
+.who-num { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; display: block; }
+.who-text { color: var(--text-dim); font-size: 15px; line-height: 1.65; margin: 0; }
+.who-text strong { color: var(--text); }
+
+/* Data table */
+.data-table { overflow-x: auto; }
+.data-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th {
+  text-align: left; padding: 12px 20px;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-mute); border-bottom: 1px solid var(--border-2);
+}
+.data-table td { padding: 13px 20px; color: var(--text-dim); border-bottom: 1px solid var(--border); vertical-align: top; }
+.data-table td:first-child { color: var(--text); font-weight: 500; }
+.data-table tr:hover td { background: oklch(1 0 0 / 0.015); }
+.data-table .td-lime { color: var(--lime); font-family: var(--f-mono); font-size: 13px; }
+.data-table .td-mute { color: var(--text-mute); }
+.data-table .td-cmd { font-family: var(--f-mono); font-size: 12px; color: var(--lime); font-weight: 600; }
+.data-table .td-time { font-family: var(--f-mono); font-size: 13px; color: var(--lime); }
+.data-table .row-kit td { background: oklch(0.3 0.15 130 / 0.06); }
+.data-table .row-kit td:first-child { color: var(--lime); font-weight: 700; }
+
+/* Solution */
+.solution-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 48px; position: relative; overflow: hidden;
+}
+.solution-box::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(600px 300px at 100% 0%, oklch(0.72 0.22 290 / 0.08), transparent 60%);
+}
+.solution-box p { color: var(--text-dim); font-size: 16px; line-height: 1.7; margin: 0 0 16px; }
+.solution-box p:last-child { margin: 0; }
+.solution-box p strong { color: var(--text); }
+.solution-director {
+  background: linear-gradient(180deg, oklch(0.2 0.05 290 / 0.4), oklch(0.16 0.02 240));
+  border: 1px solid oklch(0.5 0.18 290 / 0.4);
+  border-radius: var(--r); padding: 20px 24px; margin: 20px 0;
+  font-size: 15px; color: var(--text-dim); line-height: 1.65;
+}
+.solution-director strong { color: var(--violet); }
+.solution-quote {
+  background: oklch(1 0 0 / 0.025); border-left: 3px solid var(--lime);
+  padding: 20px 24px; border-radius: 0 var(--r-sm) var(--r-sm) 0; margin: 24px 0 0;
+  font-size: 16px; color: var(--text); line-height: 1.65; font-style: italic;
+}
+
+/* Capabilities */
+.cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; }
+.cap-item { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.cap-item:last-child, .cap-item:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+.cap-ico {
+  flex-shrink: 0; color: var(--lime); font-size: 11px; padding-top: 5px; line-height: 1; user-select: none;
+}
+.cap-body strong { display: block; color: var(--text); font-size: 15px; font-weight: 600; margin-bottom: 4px; font-family: var(--f-display); letter-spacing: -0.01em; }
+.cap-body { color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+
+/* Cmd block */
+.cmd-block {
+  background: oklch(0.105 0.01 240); border: 1px solid var(--border-2);
+  border-radius: var(--r-lg); padding: 28px 40px;
+  font-family: var(--f-mono); font-size: 13px; line-height: 2; color: var(--text-dim);
+  max-width: 680px; margin: 0 auto;
+}
+.cmd-block .cmd-group { margin-bottom: 8px; }
+.cmd-block .cmd-group:last-child { margin-bottom: 0; }
+.cmd-slash { color: var(--lime); font-weight: 600; }
+.cmd-arg { color: oklch(0.85 0.14 200); }
+.cmd-arrow { color: var(--text-mute); display: block; padding-left: 16px; }
+
+/* Skills accordion */
+.skill-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+.skill-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden; transition: border-color .25s ease;
+}
+.skill-item.open { border-color: oklch(0.6 0.18 130 / 0.4); }
+.skill-q {
+  width: 100%; text-align: left; background: transparent; border: 0; color: var(--text);
+  padding: 18px 24px; font-family: var(--f-display); font-size: 15px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.skill-q-inner { color: var(--text); }
+.skill-q-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.sk-count {
+  font-family: var(--f-mono); font-size: 11px; color: var(--lime);
+  background: oklch(0.3 0.15 130 / 0.2); padding: 2px 8px; border-radius: 999px;
+}
+.sk-chev {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: oklch(1 0 0 / 0.04); border: 1px solid var(--border);
+  transition: transform .25s ease, background .25s ease; flex-shrink: 0;
+  color: var(--text-dim); font-family: var(--f-mono); font-size: 14px;
+}
+.skill-item.open .sk-chev { transform: rotate(45deg); background: var(--lime); color: oklch(0.13 0.01 240); border-color: var(--lime); }
+.skill-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.skill-item.open .skill-a { max-height: 2000px; }
+.skill-a .inner { padding: 0; }
+.skill-srow { display: flex; gap: 14px; align-items: flex-start; padding: 11px 24px; border-top: 1px solid var(--border); }
+.skill-stag { font-family: var(--f-mono); font-size: 11px; color: var(--lime); background: oklch(0.3 0.15 130 / 0.15); padding: 3px 9px; border-radius: 5px; flex-shrink: 0; white-space: nowrap; margin-top: 1px; }
+.skill-sdesc { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+/* Included */
+.included-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+.included-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 24px; transition: border-color .25s ease;
+}
+.included-card:hover { border-color: var(--border-2); }
+.included-card .ic-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.included-card .ic-icon { font-size: 22px; flex-shrink: 0; line-height: 1; }
+.included-card .ic-title { font-family: var(--f-display); font-weight: 600; font-size: 15px; color: var(--text); margin: 0; }
+.included-card .ic-text { color: var(--text-mute); font-size: 13px; line-height: 1.6; font-family: var(--f-mono); margin: 0; }
+
+.bonus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.bonus-card {
+  background: linear-gradient(180deg, oklch(0.2 0.04 130 / 0.3), var(--surface));
+  border: 1px solid oklch(0.5 0.15 130 / 0.35); border-radius: var(--r-lg);
+  padding: 24px; box-shadow: 0 0 40px -15px oklch(0.88 0.2 130 / 0.3);
+}
+.bonus-card .bc-badge { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--lime); text-transform: uppercase; margin-bottom: 10px; display: block; }
+.bonus-card .bc-title { font-family: var(--f-display); font-weight: 600; font-size: 16px; color: var(--text); margin: 0 0 8px; }
+.bonus-card .bc-text { color: var(--text-dim); font-size: 14px; line-height: 1.6; margin: 0; }
+
+/* Changes grid */
+.change-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.change-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 28px; transition: border-color .25s ease;
+}
+.change-card:hover { border-color: var(--border-2); }
+.change-card .cc-num { font-family: var(--f-mono); font-size: 11px; color: var(--lime); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+.change-card .cc-title { font-family: var(--f-display); font-weight: 600; font-size: 18px; color: var(--text); margin: 0 0 10px; letter-spacing: -0.01em; }
+.change-card .cc-text { color: var(--text-dim); font-size: 14px; line-height: 1.65; margin: 0; }
+
+/* Guarantee */
+.guarantee-box {
+  max-width: 720px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl);
+  padding: 48px; text-align: center;
+  box-shadow: 0 0 60px -20px oklch(0.72 0.22 290 / 0.3);
+}
+.guarantee-box .gb-icon { font-size: 48px; display: block; margin-bottom: 20px; }
+.guarantee-box .gb-title { font-family: var(--f-display); font-weight: 600; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; margin: 0 0 16px; }
+.guarantee-box .gb-text { color: var(--text-dim); font-size: 16px; line-height: 1.65; margin: 0 0 12px; max-width: 560px; margin-left: auto; margin-right: auto; }
+.guarantee-box .gb-fine { color: var(--text-mute); font-size: 13px; font-family: var(--f-mono); }
+
+/* Quick compare row */
+.ba-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.ba-quick-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; }
+.ba-quick-card .bq-task { font-family: var(--f-mono); font-size: 11px; color: var(--text-mute); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+.ba-quick-card .bq-row { display: flex; align-items: center; gap: 10px; }
+.ba-quick-card .bq-before { font-family: var(--f-display); font-size: 20px; font-weight: 600; color: var(--red); letter-spacing: -0.02em; }
+.ba-quick-card .bq-arr { color: var(--text-mute); font-size: 14px; }
+.ba-quick-card .bq-after { font-family: var(--f-display); font-size: 20px; font-weight: 600; color: var(--lime); letter-spacing: -0.02em; }
+
+/* Price single layout */
+.price-single { max-width: 560px; margin: 0 auto 56px; }
+.price-compare { max-width: 820px; margin: 0 auto; overflow-x: auto; }
+.price-compare table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.price-compare th {
+  text-align: left; padding: 12px 20px;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-mute); border-bottom: 1px solid var(--border-2);
+}
+.price-compare td { padding: 14px 20px; color: var(--text-dim); border-bottom: 1px solid var(--border); }
+.price-compare td:first-child { color: var(--text); font-weight: 500; }
+.price-compare .row-kit td { background: oklch(0.3 0.15 130 / 0.06); }
+.price-compare .row-kit td:first-child { color: var(--lime); font-weight: 700; }
+.price-savings {
+  max-width: 820px; margin: 28px auto 0; padding: 20px 24px;
+  background: oklch(1 0 0 / 0.025); border: 1px solid var(--border);
+  border-left: 3px solid var(--lime); border-radius: 0 var(--r) var(--r) 0;
+  font-size: 15px; color: var(--text-dim); line-height: 1.65;
+}
+
+
+/* Palette variants */
+body[data-palette="sunset"] { --lime: oklch(0.86 0.17 68); --lime-dim: oklch(0.76 0.15 68); --lime-deep: oklch(0.5 0.16 45); --violet: oklch(0.7 0.21 28); --violet-dim: oklch(0.56 0.19 28); }
+body[data-palette="cyber"]  { --lime: oklch(0.87 0.16 200); --lime-dim: oklch(0.76 0.14 200); --lime-deep: oklch(0.5 0.16 215); --violet: oklch(0.7 0.22 320); --violet-dim: oklch(0.58 0.2 320); }
+body[data-palette="plasma"] { --lime: oklch(0.8 0.2 340); --lime-dim: oklch(0.7 0.18 340); --lime-deep: oklch(0.5 0.2 340); --violet: oklch(0.72 0.22 270); --violet-dim: oklch(0.58 0.2 270); }
+
+/* Density variants */
+.section { padding: var(--tw-sec-pad, 120px) 0; }
+.hero { padding: var(--tw-hero-top, 80px) 0 var(--tw-hero-bot, 60px); }
+.section-head { margin-bottom: var(--tw-head-mb, 64px); }
+body[data-density="compact"] { --tw-sec-pad: 72px; --tw-hero-top: 48px; --tw-hero-bot: 36px; --tw-head-mb: 40px; }
+body[data-density="compact"] .stats-band { padding: 56px 0; }
+body[data-density="compact"] .cta-final { padding: 80px 0; }
+body[data-density="compact"] .agents, body[data-density="compact"] .testi-grid { gap: 16px; }
+body[data-density="compact"] .cat-card, body[data-density="compact"] .testi { padding: 22px 20px; }
+
+/* Atmosphere variants */
+body[data-atmos="minimal"] .bg-field { opacity: 0.18; }
+body[data-atmos="minimal"] .bg-grid  { opacity: 0.35; }
+body[data-atmos="hyper"] .bg-field {
+  background: radial-gradient(900px 600px at 15% -10%, var(--violet) 0%, transparent 55%),
+              radial-gradient(700px 500px at 95% 5%, var(--lime) 0%, transparent 55%),
+              radial-gradient(1200px 800px at 50% 110%, var(--violet) 0%, transparent 55%);
+  filter: saturate(1.1) opacity(0.35);
+  animation: tw-aurora 18s ease-in-out infinite alternate;
+}
+@keyframes tw-aurora { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-30px,20px,0) scale(1.08); } }
+body[data-atmos="hyper"] .bg-grid { animation: tw-grid 30s linear infinite; }
+@keyframes tw-grid { to { background-position: 56px 56px; } }
+body[data-atmos="hyper"] .btn-primary { box-shadow: 0 0 0 1px var(--lime), 0 0 50px -4px var(--lime), 0 0 120px -20px var(--lime), 0 14px 36px -10px oklch(0 0 0 / 0.6); }
+body[data-atmos="hyper"] .terminal { box-shadow: 0 1px 0 oklch(1 0 0 / 0.08) inset, 0 40px 80px -30px oklch(0 0 0 / 0.8), 0 0 0 1px oklch(from var(--lime) l c h / 0.35), 0 0 120px -30px var(--lime); }
+body[data-atmos="hyper"] .price-card.featured { box-shadow: 0 0 80px -20px var(--lime), 0 0 200px -50px var(--violet); }
+body[data-atmos="hyper"] .stats-band { background: radial-gradient(800px 300px at 50% 50%, oklch(from var(--lime) l c h / 0.18), transparent 70%), oklch(0.14 0.012 240); }
+body[data-atmos="hyper"] .cta-final::before { background: radial-gradient(600px 360px at 50% 0%, var(--lime) 0%, transparent 60%), radial-gradient(800px 500px at 50% 110%, var(--violet) 0%, transparent 60%); filter: opacity(0.4); }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .agents, .testi-grid { grid-template-columns: 1fr; }
+  .agent-grid { grid-template-columns: repeat(2, 1fr); }
+  .skill-cats { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 48px; }
+  .stat + .stat:nth-child(3)::before { display: none; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-arrow { transform: rotate(90deg); margin: -4px auto; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .section { padding: 80px 0; }
+  .wrap { padding: 0 20px; }
+  .term-body { font-size: 12px; padding: 18px; }
+  .pain-grid, .who-grid, .cap-grid { grid-template-columns: 1fr; }
+  .included-grid, .bonus-grid, .change-grid { grid-template-columns: 1fr; }
+  .ba-quick { grid-template-columns: repeat(2, 1fr); }
+  .solution-box { padding: 28px; }
+  .guarantee-box { padding: 32px 24px; }
+}
+
+/* Mobile nav drawer */
+.nav-hamburger {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 40px; height: 40px; padding: 0 9px;
+  background: transparent; border: 1px solid var(--border); border-radius: 8px;
+  cursor: pointer; flex-shrink: 0;
+}
+.nav-hamburger span { display: block; height: 1.5px; background: var(--text-dim); border-radius: 2px; transition: transform .25s ease, opacity .2s ease; }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.nav-mobile {
+  display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 49;
+  background: oklch(0.14 0.012 240 / 0.97); backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--border); padding: 16px 20px 24px;
+  flex-direction: column; gap: 4px;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  display: block; font-size: 15px; color: var(--text-dim); padding: 13px 16px;
+  border-radius: 8px; transition: all .2s ease; font-family: var(--f-display); font-weight: 500;
+}
+.nav-mobile a:hover { background: oklch(1 0 0 / 0.06); color: var(--text); }
+.nav-mobile .nm-cta { margin-top: 12px; text-align: center; background: linear-gradient(180deg, var(--lime), var(--lime-dim)); color: oklch(0.13 0.01 240); font-weight: 600; border-radius: 10px; }
+.nav-mobile .nm-cta:hover { filter: brightness(1.06); background: linear-gradient(180deg, var(--lime), var(--lime-dim)); }
+
+/* 480px breakpoint — small phones */
+@media (max-width: 480px) {
+  .agent-grid { grid-template-columns: 1fr; }
+  .ba-quick { grid-template-columns: 1fr; }
+  .section { padding: 56px 0; }
+  .wrap { padding: 0 16px; }
+  .hero p.lede { font-size: 16px; }
+  .section-sub { font-size: 15px; }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { justify-content: center; text-align: center; }
+  .hero-meta { gap: 16px; }
+  .nav .btn-primary { padding: 9px 14px; font-size: 12px; }
+  .nav .btn-primary .arrow { display: none; }
+  .term-body { height: 240px; max-height: 240px; font-size: 11px; padding: 14px; }
+  .term-prompt::before { content: "~ "; }
+  .term-prompt::after { content: " "; }
+  .price-amt .num { font-size: 42px; }
+  .cta-final { padding: 64px 0; }
+  .cta-final p { font-size: 15px; }
+  .cta-final .hero-cta { flex-direction: column; }
+  .cta-final .hero-cta .btn { justify-content: center; }
+  .cta-meta-bar { gap: 8px 0; flex-direction: column; align-items: center; }
+  .cta-meta-bar span:nth-child(even) { display: none; }
+  .mid-cta .btn { font-size: 13px; padding: 12px 16px; }
+  .faq-q { padding: 16px 18px; font-size: 14px; }
+  .faq-a .inner { font-size: 14px; padding: 0 18px 20px; }
+  .testi { padding: 22px 18px; }
+  .pain-card, .who-card, .included-card { padding: 20px; }
+  .cmd-block { padding: 20px; font-size: 12px; }
+  .price-card { padding: 28px 24px; }
+  .agent-item .agent-q { padding: 12px 14px; }
+}
+
+/* 360px — very small phones */
+@media (max-width: 360px) {
+  .pill { font-size: 10px; }
+  .brand-name { font-size: 15px; }
+  .nav .btn-primary { display: none; }
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed; bottom: 28px; right: 28px; width: 44px; height: 44px;
+  background: var(--lime); color: oklch(0.13 0.01 240); border: none;
+  border-radius: 10px; display: grid; place-items: center; cursor: pointer;
+  font-size: 13px; opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .2s ease; z-index: 200;
+  box-shadow: 0 4px 20px oklch(0 0 0 / 0.4);
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+.back-to-top:hover { transform: translateY(-3px); }
+</style>
+</head>
+<body data-palette="plasma" data-density="compact" data-atmos="hyper">
+
+<div class="bg-field"></div>
+<div class="bg-grid"></div>
+
+<header class="nav">
+  <div class="wrap row">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">SEO Agent <b>Kit</b></span>
+    </div>
+    <nav class="nav-links">
+      <a href="#pain">Vấn đề</a>
+      <a href="#agents">24 Agents · 41 Skills</a>
+      <a href="#pricing">Bảng giá</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#pricing" class="btn btn-primary">Sở hữu ngay <span class="arrow">→</span></a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Mở menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="nav-mobile" id="nav-mobile" aria-hidden="true">
+  <a href="#pain">Vấn đề</a>
+  <a href="#agents">24 Agents · 41 Skills</a>
+  <a href="#pricing">Bảng giá</a>
+  <a href="#faq">FAQ</a>
+  <a href="#pricing" class="nm-cta">Sở hữu ngay →</a>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill reveal"><span class="dot"></span> 24 Agents · 41 Skills · 40 Commands · 6 Workflows</span>
+    <h1 class="reveal" data-delay="1">
+      <span class="grad">X10 năng suất SEO</span> với hệ thống<br>
+      <span class="accent">24 AI agents</span> chuyên biệt<br>
+    </h1>
+    <p class="lede reveal" data-delay="2">
+      SEO Agent Kit là bộ 24 agent chuyên biệt chạy trực tiếp trong Claude Code. Audit kỹ thuật, viết content, nghiên cứu từ khóa, phân tích đối thủ, tối ưu schema, tăng hiển thị trên AI search engine, tạo landing page, và 30+ tác vụ SEO khác. Tiết kiệm 15–20 tiếng thủ công mỗi tuần.
+    </p>
+    <div class="hero-cta reveal" data-delay="3">
+      <a href="#pricing" class="btn btn-primary btn-lg">Sở hữu SEO Agent Kit <span class="arrow">→</span></a>
+      <a href="#agents" class="btn btn-ghost btn-lg">Xem 24 agents</a>
+    </div>
+    <div class="hero-meta reveal" data-delay="4">
+      <span><b>57</b> đội nhóm đang dùng</span>
+      <span>·</span>
+      <span><b>2K+</b> commands đã chạy tháng này</span>
+      <span>·</span>
+      <span>Tối ưu cho thị trường Việt Nam</span>
+    </div>
+    <div class="term-wrap reveal" data-delay="5">
+      <div class="terminal" id="terminal">
+        <div class="term-bar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <div class="term-title">~/projects/my-site — claude-code</div>
+          <div class="term-tabs">
+            <span class="term-tab active">main</span>
+            <span class="term-tab">audit.log</span>
+            <span class="term-tab">+</span>
+          </div>
+        </div>
+        <div class="term-body" id="term-body"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pain">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Vấn đề</div>
+      <h2 class="section-title">Bạn có đang gặp những vấn đề này không?</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-card-head"><span class="pain-icon">🔍</span><h3 class="pain-title">Audit một site mất cả ngày</h3></div>
+        <p class="pain-text">Chạy Screaming Frog, lọc danh sách lỗi, phân tích từng hạng mục kỹ thuật, viết recommendations, rồi format báo cáo để gửi cho team hoặc trình bày với sếp. Xong việc thì đã 5 giờ chiều. Chưa kể site tiếp theo đang chờ.</p>
+      </div>
+      <div class="pain-card reveal" data-delay="1">
+        <div class="pain-card-head"><span class="pain-icon">📊</span><h3 class="pain-title">Báo cáo SEO tuần nào cũng mở lại từ đầu</h3></div>
+        <p class="pain-text">Google Search Console một tab, GA4 một tab, công cụ ranking một chỗ khác. Copy số vào Google Sheets, viết nhận xét về xu hướng traffic, format cho đẹp để gửi cho sếp hoặc khách hàng. Tuần sau làm lại y chang. Mỗi lần tốn 2–3 tiếng chỉ để tổng hợp số.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-card-head"><span class="pain-icon">📝</span><h3 class="pain-title">Phối hợp với team nội dung mà bị tắc ở khâu lên kế hoạch</h3></div>
+        <p class="pain-text">Trước khi team content viết được bài nào, bạn phải nghiên cứu từ khóa, phân tích search intent, phân tích trang đối thủ đang xếp hạng, rồi mới ra được content brief. Mỗi brief mất cả tiếng. Hàng chục bài thì không kịp.</p>
+      </div>
+      <div class="pain-card reveal" data-delay="1">
+        <div class="pain-card-head"><span class="pain-icon">✍️</span><h3 class="pain-title">Viết một bài blog chuẩn SEO mất cả buổi sáng</h3></div>
+        <p class="pain-text">Nghiên cứu từ khóa, tham khảo bài đối thủ, lên outline, viết nội dung, tối ưu on-page. Cứ như vậy mỗi bài. Một bài tốt mất 4–5 tiếng. Backlog nội dung thì dài, thời gian thì không đủ.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-card-head"><span class="pain-icon">🤖</span><h3 class="pain-title">Tối ưu cho AI Overviews và các công cụ tìm kiếm AI mà không có quy trình rõ ràng</h3></div>
+        <p class="pain-text">Google AI Overviews, ChatGPT Search, Perplexity đang thay đổi cách người dùng tìm kiếm. Nhưng không có tool nào chỉ cụ thể cần kiểm tra gì, sửa chỗ nào, và đo kết quả ra sao.</p>
+      </div>
+      <div class="pain-card reveal" data-delay="1">
+        <div class="pain-card-head"><span class="pain-icon">🇻🇳</span><h3 class="pain-title">Tool nước ngoài không hiểu thị trường Việt Nam</h3></div>
+        <p class="pain-text">Cốc Cốc không ai đề cập. Zalo không ai biết. Shopee SEO, Foody, Vatgia: không có trong bất kỳ tool nào. Bạn phải tự research riêng.</p>
+      </div>
+    </div>
+    <p class="reveal" style="text-align:center; color:var(--text-dim); margin-top:40px; font-size:16px;">Nếu bạn đang gặp một hoặc nhiều trong số này, thì đây chính xác là lý do SEO Agent Kit được xây dựng.</p>
+  </div>
+</section>
+
+<div class="wrap mid-cta reveal">
+  <a href="#pricing" class="btn btn-primary">Xem bảng giá <span class="arrow">→</span></a>
+  <p class="mid-cta-note">Mua một lần · Không subscription</p>
+</div>
+
+<section class="section" id="who" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Đối tượng</div>
+      <h2 class="section-title">Kit này dành cho ai?</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-card tilt reveal">
+        <span class="who-num">01</span>
+        <p class="who-text"><strong>Bạn đang làm SEO Specialist hoặc SEO Executive tại công ty</strong>, mỗi tuần phải tự làm audit, viết báo cáo, lên content brief cho team nội dung, trong khi số lượng task lúc nào cũng nhiều hơn số giờ làm việc?</p>
+      </div>
+      <div class="who-card tilt reveal" data-delay="1">
+        <span class="who-num">02</span>
+        <p class="who-text"><strong>Bạn phụ trách mảng SEO trong team Digital Marketing hoặc Growth Marketing</strong>, vừa phải lo technical, vừa lo content, vừa lo báo cáo số liệu cho sếp, không có đủ người để chia việc?</p>
+      </div>
+      <div class="who-card tilt reveal">
+        <span class="who-num">03</span>
+        <p class="who-text"><strong>Bạn đang quản lý SEO cho nhiều website hoặc nhiều khách hàng cùng lúc</strong>, cần một hệ thống giúp xử lý hàng loạt thay vì mỗi site phải làm lại từ đầu?</p>
+      </div>
+      <div class="who-card tilt reveal" data-delay="1">
+        <span class="who-num">04</span>
+        <p class="who-text"><strong>Hay bạn mới phụ trách SEO và muốn kết quả công việc ngang với người làm 5 năm kinh nghiệm, mà không cần đợi 5 năm?</strong></p>
+      </div>
+    </div>
+    <p class="reveal" style="text-align:center; color:var(--text-dim); margin-top:40px; font-size:16px;">Nếu bạn thấy mình trong số đó, thì SEO Agent Kit chắc chắn hữu ích với bạn.</p>
+  </div>
+</section>
+
+<section class="section" id="solution" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Giải pháp</div>
+      <h2 class="section-title">SEO Agent Kit là gì?</h2>
+    </div>
+    <div class="solution-box reveal">
+      <p><strong>SEO Agent Kit</strong> là hệ thống 24 AI agent chuyên biệt, chạy trực tiếp trong Claude Code.</p>
+      <p>Thay vì gõ câu hỏi cho một AI tổng quát rồi tự làm tất cả: mỗi agent trong kit được xây dựng để làm <strong>đúng một việc</strong>, với quy trình riêng, tài liệu tham chiếu riêng, và định dạng kết quả chuẩn cho từng loại task.</p>
+      <p>Technical Agent chỉ lo technical. Blog Agent chỉ lo nội dung blog.</p>
+      <div class="solution-director">
+        Bên trên tất cả là <strong>SEO Director</strong>: một tầng điều phối tự động giao đúng task cho đúng agent, phối hợp nhiều agent chạy song song, và tổng hợp kết quả về một báo cáo duy nhất. Bạn chỉ gõ một lệnh. Director lo phần còn lại.
+      </div>
+      <p>Bạn gõ lệnh. Director kích hoạt đúng agent. Kết quả chuyên nghiệp xuất ra. Tự lưu vào thư mục. Bạn đọc kết quả và quyết định bước tiếp theo.</p>
+      <div class="solution-quote">Điểm mình thích nhất: <strong>Gõ xong là dùng được liền</strong>, chứ không phải "có tool rồi nhưng vẫn không biết làm gì tiếp theo."</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band" id="stats">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom: 56px;">
+      <div class="section-eyebrow">Kết quả thực tế</div>
+      <h2 class="section-title">Đo lường trên 84 dự án trong 6 tháng qua.</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="big" data-count="13"><span class="counter">0</span><span class="unit">×</span></div>
+        <div class="lbl">Tốc độ trung bình</div>
+        <div class="sub">so với quy trình SEO thủ công</div>
+      </div>
+      <div class="stat reveal" data-delay="1">
+        <div class="big" data-count="38"><span class="counter">0</span><span class="unit">h</span></div>
+        <div class="lbl">Tiết kiệm mỗi tuần</div>
+        <div class="sub">tính trên đội ngũ 3 người</div>
+      </div>
+      <div class="stat reveal" data-delay="2">
+        <div class="big" data-count="312"><span class="counter">0</span><span class="unit">%</span></div>
+        <div class="lbl">Tăng organic traffic</div>
+        <div class="sub">trung bình sau 90 ngày</div>
+      </div>
+      <div class="stat reveal" data-delay="3">
+        <div class="big" data-count="9.4"><span class="counter">0</span><span class="unit">x</span></div>
+        <div class="lbl">Mention trên AI search</div>
+        <div class="sub">AI Overviews + ChatGPT + Perplexity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">So sánh</div>
+      <h2 class="section-title">Khoảng cách giữa "làm thủ công" và "có đội SEO AI"</h2>
+      <p class="section-sub">Hầu hết người dùng Claude đang chỉ khai thác khoảng 20% sức mạnh thực sự của nó. 80% còn lại nằm ở chỗ mỗi loại task SEO có một specialist riêng: quy trình riêng, tài liệu tham chiếu riêng, định dạng output riêng.</p>
+    </div>
+    <div class="data-table reveal">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Làm thủ công</th>
+            <th>Tự prompt Claude</th>
+            <th style="color:var(--lime)">SEO Agent Kit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Audit website</td>
+            <td class="td-mute">7–8 tiếng, báo cáo tự format</td>
+            <td class="td-mute">1–2 tiếng, kết quả chung chung</td>
+            <td class="td-lime">45 phút, báo cáo chuẩn 100-point</td>
+          </tr>
+          <tr>
+            <td>Viết bài blog mới</td>
+            <td class="td-mute">4–5 tiếng mỗi bài</td>
+            <td class="td-mute">1–2 tiếng, đọc là biết AI viết</td>
+            <td class="td-lime">20 phút, có AI citation, CTAs, E-E-A-T</td>
+          </tr>
+          <tr>
+            <td>Rewrite bài blog cũ</td>
+            <td class="td-mute">3–4 tiếng, sửa thủ công từng phần</td>
+            <td class="td-mute">1 tiếng, vẫn phải tự kiểm tra chất lượng</td>
+            <td class="td-lime">15 phút, 19-gate verification tự động</td>
+          </tr>
+          <tr>
+            <td>Báo cáo SEO tuần</td>
+            <td class="td-mute">2–3 tiếng, mở nhiều tab</td>
+            <td class="td-mute">30–45 phút, vẫn tự tổng hợp</td>
+            <td class="td-lime">15 phút, tổng hợp từ GSC + GA4 + rankings</td>
+          </tr>
+          <tr>
+            <td>Keyword strategy cho niche</td>
+            <td class="td-mute">Gần cả ngày</td>
+            <td class="td-mute">1–2 tiếng, chưa có internal link map</td>
+            <td class="td-lime">30 phút, keyword map + hub-spoke + calendar</td>
+          </tr>
+          <tr>
+            <td>Tối ưu cho tìm kiếm AI (GEO)</td>
+            <td class="td-mute">Không có quy trình</td>
+            <td class="td-mute">Không biết bắt đầu từ đâu</td>
+            <td class="td-lime">/geo: kiểm tra 6 tín hiệu, output cụ thể</td>
+          </tr>
+          <tr>
+            <td>SEO thị trường Việt Nam</td>
+            <td class="td-mute">Tự research từng nơi</td>
+            <td class="td-mute">Không có dữ liệu Cốc Cốc, Zalo, sàn TMĐT</td>
+            <td class="td-lime">Agent chuyên xử lý toàn bộ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal" style="text-align:center; color:var(--text-mute); margin-top:28px; font-size:14px; font-family:var(--f-mono);">Bạn đang dùng Claude để hỏi từng câu một? Đó mới là 20% đầu tiên. 80% còn lại là kit này.</p>
+  </div>
+</section>
+
+<section class="section" id="daily-tasks" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Tác vụ hàng ngày</div>
+      <h2 class="section-title">Những việc SEO bạn làm hàng ngày: kit này xử lý được hết</h2>
+      <p class="section-sub">Không phải tính năng trừu tượng. Đây là ví dụ những task cụ thể trong công việc SEO mà bộ kit xử lý.</p>
+    </div>
+    <div class="data-table reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Công việc thực tế</th>
+            <th>Lệnh</th>
+            <th>Thời gian</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Audit toàn bộ website: technical, on-page, content, schema</td>
+            <td class="td-cmd">/audit yoursite.com</td>
+            <td class="td-time">45 phút</td>
+          </tr>
+          <tr>
+            <td>Nghiên cứu từ khóa và thiết kế content architecture</td>
+            <td class="td-cmd">/cluster "chủ đề"</td>
+            <td class="td-time">30 phút</td>
+          </tr>
+          <tr>
+            <td>Tạo content brief chuẩn từ phân tích SERP để giao cho team nội dung</td>
+            <td class="td-cmd">/brief "từ khóa"</td>
+            <td class="td-time">10 phút</td>
+          </tr>
+          <tr>
+            <td>Viết bài blog SEO mới từ keyword</td>
+            <td class="td-cmd">/write "từ khóa"</td>
+            <td class="td-time">20 phút</td>
+          </tr>
+          <tr>
+            <td>Cải thiện thứ hạng bài viết cũ</td>
+            <td class="td-cmd">/rewrite yoursite.com/bai-viet</td>
+            <td class="td-time">15 phút</td>
+          </tr>
+          <tr>
+            <td>Tổng hợp báo cáo SEO tuần/tháng từ GSC, GA4, rankings</td>
+            <td class="td-cmd">/report weekly yoursite.com</td>
+            <td class="td-time">15 phút</td>
+          </tr>
+          <tr>
+            <td>Phân tích trang đối thủ đang xếp hạng tốt hơn</td>
+            <td class="td-cmd">/competitor yoursite.com</td>
+            <td class="td-time">20 phút</td>
+          </tr>
+          <tr>
+            <td>Kiểm tra và tối ưu schema markup</td>
+            <td class="td-cmd">/schema yoursite.com</td>
+            <td class="td-time">15 phút</td>
+          </tr>
+          <tr>
+            <td>Tối ưu cho Google AI Overviews, ChatGPT, Perplexity</td>
+            <td class="td-cmd">/geo yoursite.com</td>
+            <td class="td-time">20 phút</td>
+          </tr>
+          <tr>
+            <td>Kiểm tra Core Web Vitals và đề xuất cải thiện</td>
+            <td class="td-cmd">/performance yoursite.com</td>
+            <td class="td-time">15 phút</td>
+          </tr>
+          <tr>
+            <td>Theo dõi thay đổi on-page theo thời gian</td>
+            <td class="td-cmd">/drift yoursite.com</td>
+            <td class="td-time">tự động</td>
+          </tr>
+          <tr>
+            <td>Lên kế hoạch SEO 30/60/90 ngày từ kết quả audit</td>
+            <td class="td-cmd">/plan yoursite.com</td>
+            <td class="td-time">20 phút</td>
+          </tr>
+          <tr>
+            <td>Kiểm tra SEO cho thị trường Việt Nam: Cốc Cốc, Zalo, sàn thương mại điện tử</td>
+            <td class="td-cmd">/vietnam yoursite.com</td>
+            <td class="td-time">20 phút</td>
+          </tr>
+          <tr>
+            <td>Nghiên cứu từ khóa chuyên sâu: Google Suggest, PAA, GSC, DataForSEO</td>
+            <td class="td-cmd">/dataforseo "từ khóa"</td>
+            <td class="td-time">15 phút</td>
+          </tr>
+          <tr>
+            <td>Local SEO: tối ưu Google Business Profile, NAP, trích dẫn địa phương, geo-grid</td>
+            <td class="td-cmd">/local yoursite.com</td>
+            <td class="td-time">20 phút</td>
+          </tr>
+          <tr>
+            <td>Tối ưu on-page từng trang: meta title, internal links, topical authority</td>
+            <td class="td-cmd">/sxo yoursite.com/trang</td>
+            <td class="td-time">15 phút</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="wrap mid-cta reveal">
+  <a href="#pricing" class="btn btn-primary">Sở hữu SEO Agent Kit <span class="arrow">→</span></a>
+  <p class="mid-cta-note">Hoàn tiền trong 7 ngày nếu kit không làm được những gì ở trên</p>
+</div>
+
+<section class="section" id="capabilities" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Khả năng</div>
+      <h2 class="section-title">Với SEO Agent Kit, bạn có thể</h2>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-item reveal">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Viết bài blog mới chuẩn SEO từ keyword trong 20 phút</strong>Bạn cung cấp từ khóa. Kit viết bài hoàn chỉnh, cả nội dung lẫn cấu trúc. Bạn chỉ cần đọc lại rồi đăng.</div>
+      </div>
+      <div class="cap-item reveal" data-delay="1">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Audit toàn bộ một website trong 45 phút</strong>Bạn nhận một báo cáo duy nhất, biết chính xác gì đang hỏng, ở đâu, và nên sửa cái nào trước.</div>
+      </div>
+      <div class="cap-item reveal">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Rewrite bài blog từ top 15 lên top 5 trong 15 phút</strong>Bài cũ đang mất traffic? Kit phát hiện đúng chỗ thiếu và viết lại phần đó, không phải cả bài.</div>
+      </div>
+      <div class="cap-item reveal" data-delay="1">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Có chiến lược từ khóa hoàn chỉnh cho một niche trong 30 phút</strong>Bạn biết cần viết bài nào, theo thứ tự nào, và cách link chúng lại để Google thấy bạn là chuyên gia.</div>
+      </div>
+      <div class="cap-item reveal">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Viết báo cáo SEO tuần/tháng trong 15 phút</strong>Thay vì mở 4 tab để lấy số, bạn có một tài liệu tổng hợp sẵn để gửi cho sếp hoặc khách hàng.</div>
+      </div>
+      <div class="cap-item reveal" data-delay="1">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Phát hiện tại sao bài viết tốt vẫn không rank</strong>Bạn biết chính xác Google muốn gì ở trang đó và đang thiếu gì, không phải đoán mò.</div>
+      </div>
+      <div class="cap-item reveal">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Xuất hiện trên Google AI Overviews, ChatGPT Search và Perplexity</strong>Thay vì chỉ xuất hiện trên Google, site của bạn còn được trích dẫn trong câu trả lời AI mà người dùng ngày càng dùng nhiều hơn.</div>
+      </div>
+      <div class="cap-item reveal" data-delay="1">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Tạo content brief chuẩn từ SERP analysis trong 10 phút</strong>Team content có đủ thông tin để viết đúng ngay từ đầu, không cần bạn giải thích đi giải thích lại.</div>
+      </div>
+      <div class="cap-item reveal">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Làm SEO thị trường Việt Nam đúng cách</strong>Không có tool nào khác tối ưu cho Cốc Cốc, Zalo và các sàn thương mại điện tử Việt Nam. Đây là phần chỉ kit này có.</div>
+      </div>
+      <div class="cap-item reveal" data-delay="1">
+        <div class="cap-ico">▶</div>
+        <div class="cap-body"><strong>Xử lý nhiều client hoặc nhiều dự án song song</strong>Bạn quản lý 10 domain hay 1, quy trình như nhau. Không mất thêm thời gian setup mỗi khi nhận khách hàng mới.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how-it-works" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Cách hoạt động</div>
+      <h2 class="section-title">Gõ lệnh. Agent tự chạy. Kết quả xuất ra.</h2>
+      <p class="section-sub">Không cần nhớ prompt. Không cần biết agent nào làm gì bên trong. Hệ thống tự điều phối đúng agent cho đúng task. Dưới đây là một số ví dụ.</p>
+    </div>
+    <div class="cmd-block reveal">
+      <div class="cmd-group">
+        <span><span class="cmd-slash">/write</span> <span class="cmd-arg">"digital marketing vietnam"</span></span>
+        <span class="cmd-arrow">→ Blog Writer Agent viết bài mới · AI citations · CTAs · 20 phút</span>
+      </div>
+      <div class="cmd-group">
+        <span><span class="cmd-slash">/audit</span> <span class="cmd-arg">yoursite.com</span></span>
+        <span class="cmd-arrow">→ 4 agent chạy song song · 100-point health score · tự lưu · 45 phút</span>
+      </div>
+      <div class="cmd-group">
+        <span><span class="cmd-slash">/rewrite</span> <span class="cmd-arg">yoursite.com/bai-viet</span></span>
+        <span class="cmd-arrow">→ 19-gate verification · anti-AI patterns · E-E-A-T fix · 15 phút</span>
+      </div>
+      <div class="cmd-group">
+        <span><span class="cmd-slash">/cluster</span> <span class="cmd-arg">"digital marketing"</span></span>
+        <span class="cmd-arrow">→ hub-and-spoke architecture · SERP overlap · internal link matrix · 30 phút</span>
+      </div>
+      <div class="cmd-group">
+        <span><span class="cmd-slash">/brief</span> <span class="cmd-arg">"digital marketing vietnam"</span></span>
+        <span class="cmd-arrow">→ content brief từ SERP · outline · word count · angle · 10 phút</span>
+      </div>
+      <div class="cmd-group">
+        <span><span class="cmd-slash">/report</span> <span class="cmd-arg">weekly yoursite.com</span></span>
+        <span class="cmd-arrow">→ GSC + GA4 + rankings + backlinks · weekly snapshot · 15 phút</span>
+      </div>
+      <div class="cmd-group">
+        <span><span class="cmd-slash">/geo</span> <span class="cmd-arg">yoursite.com</span></span>
+        <span class="cmd-arrow">→ AI Overviews · ChatGPT · Perplexity · llms.txt compliance</span>
+      </div>
+      <div class="cmd-group">
+        <span><span class="cmd-slash">/local</span> <span class="cmd-arg">yoursite.com</span></span>
+        <span class="cmd-arrow">→ GBP audit · NAP consistency · Vietnamese citations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Trước và sau</div>
+      <h2 class="section-title">Cùng một công việc. Khác nhau ở cách vận hành.</h2>
+    </div>
+
+    <div class="compare-grid reveal">
+      <div class="compare-card before">
+        <div class="compare-label">▼ Trước: Audit website mới</div>
+        <div class="compare-time">7–8<small>tiếng</small></div>
+        <p class="compare-desc">Chạy Screaming Frog → lọc lỗi → phân tích từng hạng mục → viết recommendations → format báo cáo.</p>
+        <ul class="compare-list">
+          <li><span class="ico">×</span><span>Chạy crawler và xuất kết quả: <b>1 tiếng</b></span></li>
+          <li><span class="ico">×</span><span>Lọc và phân loại danh sách lỗi: <b>3 tiếng</b></span></li>
+          <li><span class="ico">×</span><span>Viết recommendations chi tiết: <b>2 tiếng</b></span></li>
+          <li><span class="ico">×</span><span>Format báo cáo để trình bày: <b>1 tiếng</b></span></li>
+        </ul>
+      </div>
+      <div class="compare-arrow reveal">→</div>
+      <div class="compare-card after reveal" data-delay="1">
+        <div class="compare-label">▲ Sau: Với SEO Agent Kit</div>
+        <div class="compare-time">25<small>phút</small></div>
+        <p class="compare-desc">Gõ một lệnh. System tự điều phối các agents chạy song song. Báo cáo thống nhất tự lưu.</p>
+        <ul class="compare-list">
+          <li><span class="ico">✓</span><span><code style="font-family:var(--f-mono);color:var(--lime)">/audit yoursite.com</code>: gõ và chờ</span></li>
+          <li><span class="ico">✓</span><span>Agents chạy song song: kỹ thuật, content, schema, performance</span></li>
+          <li><span class="ico">✓</span><span><b>100-point health score</b> với recommendations ưu tiên theo impact</span></li>
+          <li><span class="ico">✓</span><span>Báo cáo tự lưu vào <code style="font-family:var(--f-mono);color:var(--lime)">outputs/yoursite.com/</code></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ba-quick reveal" style="margin-top:40px;">
+      <div class="ba-quick-card">
+        <span class="bq-task">Viết blog mới</span>
+        <div class="bq-row">
+          <span class="bq-before">4–5h</span>
+          <span class="bq-arr">→</span>
+          <span class="bq-after">20ph</span>
+        </div>
+      </div>
+      <div class="ba-quick-card">
+        <span class="bq-task">Rewrite bài cũ</span>
+        <div class="bq-row">
+          <span class="bq-before">3–4h</span>
+          <span class="bq-arr">→</span>
+          <span class="bq-after">15ph</span>
+        </div>
+      </div>
+      <div class="ba-quick-card">
+        <span class="bq-task">Keyword strategy</span>
+        <div class="bq-row">
+          <span class="bq-before">cả ngày</span>
+          <span class="bq-arr">→</span>
+          <span class="bq-after">30ph</span>
+        </div>
+      </div>
+      <div class="ba-quick-card">
+        <span class="bq-task">Báo cáo tuần</span>
+        <div class="bq-row">
+          <span class="bq-before">2–3h</span>
+          <span class="bq-arr">→</span>
+          <span class="bq-after">15ph</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap mid-cta reveal">
+  <a href="#pricing" class="btn btn-primary">Bắt đầu ngay hôm nay <span class="arrow">→</span></a>
+  <p class="mid-cta-note">Cập nhật trọn đời · Chạy trong Claude Code</p>
+</div>
+
+<section class="section" id="agents">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">24 Agents · 41 Skills</div>
+      <h2 class="section-title">Bấm vào từng agent để xem skills.</h2>
+      <p class="section-sub">Mỗi agent làm đúng một việc. Mỗi skill là một hệ thống hoàn chỉnh: quy trình riêng, tài liệu tham chiếu, tiêu chuẩn kiểm tra đầu ra.</p>
+    </div>
+    <div class="agent-grid reveal">
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">01</span>
+          <div class="agent-info"><div class="agent-name">Technical Agent</div><div class="agent-cmd">/technical</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-technical</span><span class="agent-sdesc">tìm ra lỗi kỹ thuật đang cản Google crawl và index site của bạn — từ tốc độ tải đến Cốc Cốc/Google compatibility</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-performance</span><span class="agent-sdesc">chỉ đúng chỗ trang đang chậm và đưa ra code fix cụ thể</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-sitemap</span><span class="agent-sdesc">kiểm tra sitemap có đang gửi đúng URL cho Google không và tạo lại nếu cần</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">02</span>
+          <div class="agent-info"><div class="agent-name">Content Agent</div><div class="agent-cmd">/write</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-blog-writer</span><span class="agent-sdesc">viết bài hoàn chỉnh với từ khóa, nội dung hay và chuyên sâu để Google và AI search engine trích dẫn</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-lead-magnet</span><span class="agent-sdesc">tạo tài liệu pdf tặng kèm để thu thập email và giữ người đọc quay lại</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-content</span><span class="agent-sdesc">chấm điểm bài viết và chỉ đúng chỗ cần sửa để Google tin tưởng nội dung của bạn hơn</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-page</span><span class="agent-sdesc">quét từng trang và nói với bạn title, meta, hay internal link nào đang kéo ranking xuống</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-content-brief</span><span class="agent-sdesc">giao cho team content một tài liệu đủ để họ viết đúng ngay từ lần đầu, không cần giải thích lại</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-images</span><span class="agent-sdesc">tìm ảnh nào đang làm site chậm hoặc thiếu alt text mà Google và AI không đọc được</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">03</span>
+          <div class="agent-info"><div class="agent-name">Schema Agent</div><div class="agent-cmd">/schema</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-schema</span><span class="agent-sdesc">thêm dữ liệu có cấu trúc để Google hiểu trang và hiển thị rich results giúp tăng tỉ lệ click</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">04</span>
+          <div class="agent-info"><div class="agent-name">GEO Agent</div><div class="agent-cmd">/geo</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-geo</span><span class="agent-sdesc">giúp site của bạn được trích dẫn trong câu trả lời của Google AI, ChatGPT và Perplexity</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">05</span>
+          <div class="agent-info"><div class="agent-name">Local Agent</div><div class="agent-cmd">/local</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-local</span><span class="agent-sdesc">chỉ ra điểm cần cải thiện trong hồ sơ local SEO để business của bạn lên Google Maps nhanh hơn</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-maps</span><span class="agent-sdesc">theo dõi thứ hạng trên bản đồ theo từng khu vực, biết chính xác nơi nào bạn đang cần cải thiện</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-vietnam</span><span class="agent-sdesc">tối ưu cho Cốc Cốc, Zalo và danh bạ địa phương Việt Nam mà tool nước ngoài không có</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">06</span>
+          <div class="agent-info"><div class="agent-name">Authority Agent</div><div class="agent-cmd">/backlink</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-backlinks</span><span class="agent-sdesc">cho bạn thấy ai đang link đến site, link nào bị hỏng, và đâu là cơ hội xây link tiếp theo</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-competitor-pages</span><span class="agent-sdesc">chỉ đúng điểm yếu của trang đối thủ đang rank trên bạn để bạn biết tập trung vào đâu</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">07</span>
+          <div class="agent-info"><div class="agent-name">Cluster Agent</div><div class="agent-cmd">/cluster</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-cluster</span><span class="agent-sdesc">thiết kế kiến trúc nội dung để Google thấy bạn là chuyên gia trong niche</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-plan</span><span class="agent-sdesc">tạo kế hoạch 90 ngày cụ thể, việc có impact cao nhất xếp lên trước</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">08</span>
+          <div class="agent-info"><div class="agent-name">SXO Agent</div><div class="agent-cmd">/sxo</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-sxo</span><span class="agent-sdesc">giải thích tại sao bài viết tốt vẫn không rank và cần thay đổi gì để Google chọn bạn thay vì đối thủ</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">09</span>
+          <div class="agent-info"><div class="agent-name">Drift Agent</div><div class="agent-cmd">/drift</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-drift</span><span class="agent-sdesc">tự động cảnh báo khi ai đó hoặc một update vô tình làm hỏng SEO của bạn, trước khi ranking giảm</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">10</span>
+          <div class="agent-info"><div class="agent-name">Ecommerce Agent</div><div class="agent-cmd">/ecommerce</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-ecommerce</span><span class="agent-sdesc">thêm schema sản phẩm chuẩn để xuất hiện trên Google Shopping và tăng tỉ lệ click vào trang</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-marketplace</span><span class="agent-sdesc">tối ưu listing để sản phẩm hiển thị cao hơn trên Shopee, Lazada và Tiki</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">11</span>
+          <div class="agent-info"><div class="agent-name">Google Agent</div><div class="agent-cmd">/google</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-google</span><span class="agent-sdesc">kéo dữ liệu thật từ GSC và GA4 để bạn quyết định dựa trên số thực, không phải ước tính</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">12</span>
+          <div class="agent-info"><div class="agent-name">Hreflang Agent</div><div class="agent-cmd">/hreflang</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-hreflang</span><span class="agent-sdesc">sửa lỗi hreflang phổ biến khiến Google hiển thị sai phiên bản ngôn ngữ cho người dùng Việt Nam</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">13</span>
+          <div class="agent-info"><div class="agent-name">Programmatic Agent</div><div class="agent-cmd">/programmatic</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-programmatic</span><span class="agent-sdesc">tạo hàng trăm trang SEO từ một nguồn dữ liệu, đã có sẵn 63 tỉnh thành cho trang địa phương</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">14</span>
+          <div class="agent-info"><div class="agent-name">Image-Gen Agent</div><div class="agent-cmd">/image</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-image-gen</span><span class="agent-sdesc">phát hiện ảnh OG thiếu hoặc kém chất lượng rồi tạo ảnh mới ngay, không cần mở Canva</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">15</span>
+          <div class="agent-info"><div class="agent-name">DataForSEO Agent</div><div class="agent-cmd">/dataforseo</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-dataforseo</span><span class="agent-sdesc">cung cấp dữ liệu từ khóa và SERP thời gian thực của Việt Nam, không dùng cache cũ từ 3 tháng trước</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">16</span>
+          <div class="agent-info"><div class="agent-name">Vietnam Agent</div><div class="agent-cmd">/vietnam</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-vietnam</span><span class="agent-sdesc">tối ưu cho Cốc Cốc và Zalo, hai kênh mà hầu hết tool SEO nước ngoài không biết đến</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-marketplace</span><span class="agent-sdesc">giúp listing của bạn hiển thị cao hơn trên các sàn thương mại điện tử lớn nhất Việt Nam</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">17</span>
+          <div class="agent-info"><div class="agent-name">Audit Agent</div><div class="agent-cmd">/audit</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-audit</span><span class="agent-sdesc">cho bạn điểm số và danh sách ưu tiên cụ thể, biết ngay cần làm gì đầu tiên để cải thiện ranking</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-flow</span><span class="agent-sdesc">điều phối tất cả 24 agent chạy đúng thứ tự, bạn chỉ cần nhận kết quả tổng hợp ở cuối</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">18</span>
+          <div class="agent-info"><div class="agent-name">Visual Agent</div><div class="agent-cmd">/visual</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-images</span><span class="agent-sdesc">chụp màn hình thật để kiểm tra site của bạn trông như thế nào trên điện thoại người dùng</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-image-gen</span><span class="agent-sdesc">phát hiện và tạo ảnh đại diện còn thiếu ngay trong cùng một lệnh</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">19</span>
+          <div class="agent-info"><div class="agent-name">Flow Agent</div><div class="agent-cmd">/flow</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-flow</span><span class="agent-sdesc">giao một lệnh, kit tự chia việc cho 24 agent và gom kết quả về một chỗ cho bạn</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">20</span>
+          <div class="agent-info"><div class="agent-name">Plan Agent</div><div class="agent-cmd">/plan</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-plan</span><span class="agent-sdesc">lấy toàn bộ kết quả audit và sắp xếp thành kế hoạch 90 ngày theo thứ tự impact cao nhất</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-audit</span><span class="agent-sdesc">tổng hợp báo cáo đủ chuyên nghiệp để trình bày với sếp hay gửi cho khách hàng ngay</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">21</span>
+          <div class="agent-info"><div class="agent-name">Blog Agent</div><div class="agent-cmd">/rewrite</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-blog-rewrite</span><span class="agent-sdesc">làm mới bài cũ đang mất traffic: cập nhật số liệu, xóa dấu hiệu AI, thêm charts để giữ thứ hạng</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-blog-analyze</span><span class="agent-sdesc">chỉ đúng đoạn nào nghe giống AI để bạn sửa trước khi Google phạt hoặc người đọc nhận ra</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-blog-calendar</span><span class="agent-sdesc">biết bài nào đang mất traffic và cần refresh trước khi ranking rơi hẳn xuống trang 2</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-blog-repurpose</span><span class="agent-sdesc">biến một bài blog thành nội dung cho 5 nền tảng, không cần viết lại từ đầu mỗi lần</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-blog-chart</span><span class="agent-sdesc">tạo biểu đồ minh họa ngay trong bài viết, tăng thời gian đọc và tín hiệu E-E-A-T</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-blog-factcheck</span><span class="agent-sdesc">kiểm tra từng con số trong bài trước khi đăng để tránh đưa thông tin sai làm mất uy tín</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-blog-persona</span><span class="agent-sdesc">giữ giọng văn nhất quán khi nhiều người cùng viết cho một brand</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-blog-cannibalization</span><span class="agent-sdesc">phát hiện các bài đang tự tranh nhau cùng từ khóa và đề xuất cách xử lý cụ thể</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">22</span>
+          <div class="agent-info"><div class="agent-name">Report Agent</div><div class="agent-cmd">/report</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-report</span><span class="agent-sdesc">xuất báo cáo tuần trong 15 phút, sẵn sàng gửi cho sếp hoặc khách hàng mà không cần chỉnh sửa</span></div>
+          <div class="agent-srow"><span class="agent-stag">seo-google</span><span class="agent-sdesc">kéo số liệu thật từ GSC và GA4 vào báo cáo, không cần tự mở tab và copy paste</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">23</span>
+          <div class="agent-info"><div class="agent-name">Social Search Agent</div><div class="agent-cmd">/social</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-social-search</span><span class="agent-sdesc">tối ưu cho TikTok và YouTube theo logic riêng của từng nền tảng, không phải áp dụng cách của Google</span></div>
+        </div>
+      </div>
+
+      <div class="agent-item">
+        <button class="agent-q">
+          <span class="agent-num">24</span>
+          <div class="agent-info"><div class="agent-name">Landing Page Agent</div><div class="agent-cmd">/landing</div></div>
+          <span class="agent-chev">+</span>
+        </button>
+        <div class="agent-body">
+          <div class="agent-srow"><span class="agent-stag">seo-landing-page</span><span class="agent-sdesc">xây landing page HTML production-ready từ brief, có sẵn tích hợp Zalo CTA và VND</span></div>
+        </div>
+      </div>
+
+    </div>
+    <p class="reveal" style="text-align:center;color:var(--text-mute);margin-top:36px;font-size:13px;font-family:var(--f-mono);">24 agents · 41 skills · 40 commands · 6 workflows · chạy trong Claude Code.</p>
+  </div>
+</section>
+
+<div class="wrap mid-cta reveal">
+  <a href="#pricing" class="btn btn-primary">Sở hữu toàn bộ hệ thống <span class="arrow">→</span></a>
+  <p class="mid-cta-note">Với tất cả 24 agents và 41 skills trong một lần mua</p>
+</div>
+
+<section class="section" id="included" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Bao gồm</div>
+      <h2 class="section-title">Bạn có gì khi sở hữu SEO Agent Kit</h2>
+    </div>
+    <div class="included-grid">
+      <div class="included-card reveal">
+        <div class="ic-head"><span class="ic-icon">🤖</span><div class="ic-title">24 AI Agents + 1 SEO Director</div></div>
+        <p class="ic-text">Mỗi agent có quy trình và tài liệu riêng. Director tự điều phối.</p>
+      </div>
+      <div class="included-card reveal" data-delay="1">
+        <div class="ic-head"><span class="ic-icon">⌨️</span><div class="ic-title">40 Slash Commands</div></div>
+        <p class="ic-text">Gõ lệnh là agent tự chạy, không cần nhớ prompt.</p>
+      </div>
+      <div class="included-card reveal" data-delay="2">
+        <div class="ic-head"><span class="ic-icon">📚</span><div class="ic-title">41 Skills đầy đủ</div></div>
+        <p class="ic-text">SKILL.md, references, và templates cho từng skill.</p>
+      </div>
+      <div class="included-card reveal">
+        <div class="ic-head"><span class="ic-icon">🔄</span><div class="ic-title">6 Workflows đầu cuối</div></div>
+        <p class="ic-text">Audit toàn site · Chiến lược nội dung · Local SEO · E-Commerce SEO · Xây dựng backlink · Vòng đời bài blog</p>
+      </div>
+      <div class="included-card reveal" data-delay="1">
+        <div class="ic-head"><span class="ic-icon">🇻🇳</span><div class="ic-title">Tích hợp SEO thị trường Việt Nam</div></div>
+        <p class="ic-text">Tích hợp sẵn trong từng agent liên quan: Cốc Cốc, Zalo, sàn TMĐT.</p>
+      </div>
+      <div class="included-card reveal" data-delay="2">
+        <div class="ic-head"><span class="ic-icon">💾</span><div class="ic-title">Hệ thống tự lưu kết quả</div></div>
+        <p class="ic-text">Báo cáo tự lưu theo <code style="font-family:var(--f-mono);color:var(--lime)">outputs/&lt;domain&gt;/</code>: không mất kết quả.</p>
+      </div>
+    </div>
+
+    <div class="bonus-grid">
+      <div class="bonus-card reveal">
+        <span class="bc-badge">🎁 Bonus 1</span>
+        <div class="bc-title">Gọi 1-1 setup và customize 30 phút</div>
+        <p class="bc-text">Sau khi mua, bạn đặt lịch một buổi gọi 30 phút. Mình ngồi cùng bạn cài đặt, chạy lệnh đầu tiên trên website của bạn, và tùy chỉnh bộ kit cho phù hợp với ngành và quy trình nội bộ của công ty bạn. Không cần tự mò mẫm từ đầu.</p>
+      </div>
+      <div class="bonus-card reveal" data-delay="1">
+        <span class="bc-badge">🎁 Bonus 2</span>
+        <div class="bc-title">Hỗ trợ trọn đời qua Telegram</div>
+        <p class="bc-text">Hỏi gì cũng được, bao giờ cũng được. Lệnh chạy không ra kết quả đúng, agent báo lỗi, muốn tùy chỉnh workflow: nhắn vào group Telegram, mình trả lời.</p>
+      </div>
+      <div class="bonus-card reveal" data-delay="2">
+        <span class="bc-badge">🎁 Bonus 3</span>
+        <div class="bc-title">Cập nhật vĩnh viễn</div>
+        <p class="bc-text">Google thay đổi, kit cập nhật theo. AI Overviews ra tính năng mới, standard mới, skill mới được thêm vào, tất cả được cập nhật. Mua một lần, dùng mãi không lo lỗi thời.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="changes" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Thay đổi</div>
+      <h2 class="section-title">Điều gì thay đổi từ ngày đầu tiên</h2>
+    </div>
+    <div class="change-grid">
+      <div class="change-card reveal">
+        <span class="cc-num">01</span>
+        <div class="cc-title">Chạy nhanh hơn</div>
+        <p class="cc-text">Từ từ khóa đến bài blog hoàn chỉnh trong 20 phút. Từ URL đến báo cáo audit trong 45 phút. Mỗi agent đã cấu hình sẵn, không cần setup lại từ đầu mỗi lần.</p>
+      </div>
+      <div class="change-card reveal" data-delay="1">
+        <span class="cc-num">02</span>
+        <div class="cc-title">Chi phí ít hơn</div>
+        <p class="cc-text">Phần lớn task không cần tool SEO nào khác. Không cần thuê freelancer viết content brief, rewrite bài blog, hay tổng hợp báo cáo. Trả một lần, không có hoá đơn hàng tháng.</p>
+      </div>
+      <div class="change-card reveal" data-delay="2">
+        <span class="cc-num">03</span>
+        <div class="cc-title">Kết quả chuyên nghiệp hơn</div>
+        <p class="cc-text">Mỗi agent có quy trình rõ ràng, không phải câu trả lời chung chung. Blog rewrite qua 19-gate verification. Audit ra 100-point health score. Báo cáo SEO có so sánh thay đổi, rankings, và bước xử lý tiếp theo.</p>
+      </div>
+      <div class="change-card reveal">
+        <span class="cc-num">04</span>
+        <div class="cc-title">Làm được nhiều hơn</div>
+        <p class="cc-text">Cùng một quỹ thời gian: audit được nhiều site hơn, viết được nhiều bài hơn, báo cáo đúng hạn hơn. Không cần tuyển thêm người, không cần làm thêm giờ.</p>
+      </div>
+      <div class="change-card reveal" data-delay="1">
+        <span class="cc-num">05</span>
+        <div class="cc-title">Làm việc theo hệ thống</div>
+        <p class="cc-text">Mỗi loại task SEO có agent riêng. Mỗi agent có quy trình riêng. Báo cáo tự lưu theo từng domain. SEO Director điều phối các agent chạy song song. Công việc không còn phụ thuộc vào việc bạn có nhớ bước tiếp theo hay không.</p>
+      </div>
+      <div class="change-card reveal" data-delay="2">
+        <span class="cc-num">06</span>
+        <div class="cc-title">Hiệu quả tăng dần theo thời gian</div>
+        <p class="cc-text">Drift Agent theo dõi baseline và phát hiện regression. Blog Calendar phát hiện bài nào đang mất traffic. Mỗi lần chạy audit, kit biết thêm về website của bạn. Hiệu quả cộng dồn theo thời gian. Càng dùng lâu, kit càng hiểu website của bạn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Khách hàng nói gì</div>
+      <h2 class="section-title">Từ team in-house đến agency nhiều người.</h2>
+    </div>
+    <div class="testi-grid">
+      <article class="testi tilt reveal">
+        <span class="testi-metric">Tiết kiệm <b>2 ngày/site</b> audit</span>
+        <p class="testi-quote">Trước đây team mình mất 2 ngày để chạy audit xong cho 1 client. Giờ <code style="font-family:var(--f-mono);color:var(--lime)">/audit</code> trả file Markdown sẵn sàng đẩy lên Notion trong 45 phút. Bóc tách đến từng URL có lỗi schema.</p>
+        <div class="testi-by">
+          <div class="testi-avatar lime">MH</div>
+          <div>
+            <div class="testi-name">Minh Hà</div>
+            <div class="testi-role">SEO Lead · Agency 15 người</div>
+          </div>
+        </div>
+      </article>
+      <article class="testi tilt reveal" data-delay="1">
+        <span class="testi-metric">Xuất hiện trong AI search <b>tăng rõ rệt</b> · 6 tuần</span>
+        <p class="testi-quote">Cái <code style="font-family:var(--f-mono);color:var(--lime)">/geo</code> chạy task khá hay. Sau 6 tuần cơ cấu lại theo gợi ý của agent, thương hiệu mình bắt đầu xuất hiện trong Google AI Overviews cho nhiều từ khóa chính. ChatGPT bắt đầu cite bài viết của bên mình.</p>
+        <div class="testi-by">
+          <div class="testi-avatar">TD</div>
+          <div>
+            <div class="testi-name">Trần Đức</div>
+            <div class="testi-role">Founder · Digital Agency</div>
+          </div>
+        </div>
+      </article>
+      <article class="testi tilt reveal" data-delay="2">
+        <span class="testi-metric">Tiết kiệm <b>15h+ / tuần</b></span>
+        <p class="testi-quote">Báo cáo tuần tự chạy, content brief xong trong 10 phút, bài blog draft ra trong 20 phút. Mình dùng thời gian đó để review chất lượng và định hướng strategy, thay vì ngồi gõ content.</p>
+        <div class="testi-by">
+          <div class="testi-avatar amber">LP</div>
+          <div>
+            <div class="testi-name">Lê Phương</div>
+            <div class="testi-role">SEO Manager · E-commerce</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Bảng giá</div>
+      <h2 class="section-title">Một lần. Dùng mãi. Không giới hạn domain.</h2>
+    </div>
+
+    <div class="price-single reveal">
+      <article class="price-card featured tilt">
+        <span class="price-tag">Một lần · Không subscription</span>
+        <h3 class="price-name">SEO Agent Kit</h3>
+        <p class="price-desc">24 AI agents · 41 skills · 40 commands · 6 workflows · Cập nhật trọn đời</p>
+        <div class="price-amt">
+          <span class="cur">VNĐ</span>
+          <span class="num">990,000</span>
+        </div>
+        <div class="price-period">Một lần. Không subscription, không giới hạn domain</div>
+        <ul class="price-list">
+          <li><span class="check">✓</span><span>24 AI agents + 1 SEO Director điều phối</span></li>
+          <li><span class="check">✓</span><span>40 slash commands: gõ lệnh là agent tự chạy</span></li>
+          <li><span class="check">✓</span><span>41 skills với SKILL.md, references, templates</span></li>
+          <li><span class="check">✓</span><span>6 workflows đầu cuối (từ audit đến báo cáo)</span></li>
+          <li><span class="check">✓</span><span>Tích hợp SEO thị trường Việt Nam sẵn trong từng agent</span></li>
+          <li><span class="check">✓</span><span>🎁 Gọi 1-1 setup 30 phút</span></li>
+          <li><span class="check">✓</span><span>🎁 Hỗ trợ Telegram trọn đời</span></li>
+          <li><span class="check">✓</span><span>🎁 Cập nhật trọn đời</span></li>
+        </ul>
+        <!-- HOW TO BUY -->
+        <div style="margin:28px 0 0;padding:24px;background:oklch(0.155 0.012 240);border-radius:14px;border:1px solid oklch(0.27 0.014 240);">
+          <div style="font-family:var(--f-mono);font-size:11px;letter-spacing:0.08em;color:var(--lime);margin-bottom:16px;text-transform:uppercase;">Cách mua · 3 bước</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:14px;align-items:flex-start;">
+              <span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:oklch(0.3 0.15 130/0.2);border:1px solid oklch(0.5 0.15 130/0.4);display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--lime);">1</span>
+              <div>
+                <div style="font-weight:600;font-size:14px;margin-bottom:2px;">Điền form đặt hàng</div>
+                <div style="font-size:13px;color:var(--text-dim);">Tên + Email + SĐT Zalo — nhấn nút bên dưới</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start;">
+              <span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:oklch(0.3 0.15 130/0.2);border:1px solid oklch(0.5 0.15 130/0.4);display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--lime);">2</span>
+              <div>
+                <div style="font-weight:600;font-size:14px;margin-bottom:2px;">Chuyển khoản 990,000 VNĐ</div>
+                <div style="font-size:13px;color:var(--text-dim);">VietQR — Nội dung: <code style="font-family:var(--f-mono);color:var(--lime);font-size:12px;">SEO KIT [email của bạn]</code></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start;">
+              <span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:oklch(0.3 0.15 130/0.2);border:1px solid oklch(0.5 0.15 130/0.4);display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--lime);">3</span>
+              <div>
+                <div style="font-weight:600;font-size:14px;margin-bottom:2px;">Nhận kit trong vòng 30 phút</div>
+                <div style="font-size:13px;color:var(--text-dim);">Qua Zalo hoặc Email · 8h–22h mỗi ngày</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="price-cta" style="margin-top:20px;"><a href="YOUR_GOOGLE_FORM_LINK" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Điền form đặt hàng ngay <span class="arrow">→</span></a></div>
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text-mute);">Thanh toán sau khi điền form · Không cần tài khoản</div>
+      </article>
+    </div>
+
+    <div class="price-compare reveal">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Chi phí</th>
+            <th>Bạn vẫn phải tự làm?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Agency SEO</td>
+            <td>5–30 triệu / tháng</td>
+            <td>Đọc báo cáo, đưa ra quyết định</td>
+          </tr>
+          <tr>
+            <td>Ahrefs + Semrush</td>
+            <td>3–8 triệu / tháng</td>
+            <td>Tự phân tích và implement tất cả</td>
+          </tr>
+          <tr>
+            <td>Nhân viên SEO</td>
+            <td>8–20 triệu / tháng</td>
+            <td>Manage, hướng dẫn, review</td>
+          </tr>
+          <tr class="row-kit">
+            <td>SEO Agent Kit</td>
+            <td>990,000 VNĐ (một lần)</td>
+            <td>Đọc kết quả và quyết định</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="price-savings reveal">
+      Nếu kit giúp tiết kiệm 10 tiếng mỗi tuần và giá trị thời gian của bạn là 100.000đ/tiếng, bạn hoàn vốn ngay trong tuần đầu. Từ tuần thứ hai là lời ròng.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="guarantee" style="padding-top:0;">
+  <div class="wrap">
+    <div class="guarantee-box reveal">
+      <span class="gb-icon">🛡️</span>
+      <div class="gb-title">Dùng 7 ngày. Không hài lòng, hoàn tiền 100%.</div>
+      <p class="gb-text">Cài xong, chạy ít nhất 3 lệnh trên website của bạn. Nếu kết quả không xứng với giá bỏ ra: nhắn lại, nhận tiền về, không hỏi thêm.</p>
+      <p class="gb-fine">Điều kiện duy nhất: phải thật sự dùng thử trước, không phải mua về rồi bỏ đó.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Câu hỏi thường gặp</div>
+      <h2 class="section-title">Những gì bạn cần biết trước khi cài.</h2>
+    </div>
+    <div class="faq" id="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">01</span>Kit này phù hợp với người không có background kỹ thuật sâu không?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Hoàn toàn phù hợp. Bạn chỉ cần gõ lệnh như <code style="font-family:var(--f-mono);color:var(--lime)">/audit yoursite.com</code> hay <code style="font-family:var(--f-mono);color:var(--lime)">/write "keyword"</code>. Không cần biết 24 agent đang làm gì bên trong. Biết coding thì có thể tùy chỉnh sâu hơn, nhưng không bắt buộc.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">02</span>Khác gì so với tự prompt ChatGPT hay Claude làm SEO?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Khi tự prompt, bạn đang làm việc với một AI biết đủ thứ nhưng không chuyên thứ gì. Và bạn vẫn phải tự điều phối mọi thứ. Kit này là 24 hệ thống chuyên biệt: mỗi agent có quy trình riêng, tài liệu tham chiếu riêng và tiêu chuẩn kiểm tra đầu ra riêng. Giống như sự khác biệt giữa hỏi đồng nghiệp về SEO và có chuyên gia 10 năm kinh nghiệm ngồi làm cùng bạn.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">03</span>Chạy ở đâu? Cần cài gì?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Claude Code: ứng dụng CLI của Anthropic, có thể chạy qua terminal hoặc desktop app. Cần tài khoản Claude Pro hoặc Max plan. Cài kit vào là dùng được ngay. Không cần server riêng, không cần deploy, không cần hosting.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">04</span>Chưa dùng Claude Code bao giờ, mất bao lâu làm quen?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Khoảng 30 phút là quen với quy trình cơ bản. Chạy <code style="font-family:var(--f-mono);color:var(--lime)">/setup</code> ngay sau khi cài. Hệ thống tự kiểm tra và hướng dẫn từng bước. Ngoài ra có 30 phút gọi 1-1 setup với mình nếu cần. Sau lần đầu tiên là hiểu ngay cách hoạt động.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">05</span>Tôi bận, không có nhiều thời gian để setup phức tạp thì sao?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Chạy <code style="font-family:var(--f-mono);color:var(--lime)">/setup</code> một lần duy nhất, khoảng 15 phút. Sau đó mọi lệnh đều gõ và chạy, không cần setup thêm gì cho từng task. Có lệnh nào không rõ thì nhắn Telegram, mình hỗ trợ.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">06</span>Cần có Ahrefs hay Semrush không?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Không bắt buộc. Phần lớn lệnh chạy không cần API bên ngoài. <code style="font-family:var(--f-mono);color:var(--lime)">/google</code> cần GSC/GA4 API (miễn phí của Google), <code style="font-family:var(--f-mono);color:var(--lime)">/dataforseo</code> cần DataForSEO API. Nhưng phần cốt lõi của kit không phụ thuộc vào các tool trả phí đó.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">07</span>Kit có được cập nhật khi Google thay đổi không?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Có. Khi có thay đổi lớn: algorithm update, AI Overviews ra tính năng mới, standard mới, skill mới: kit được cập nhật. Mua một lần, nhận cập nhật mãi.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">08</span>Đang làm SEO cho nhiều client hoặc nhiều dự án, dùng được không?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Đây là trường hợp dùng phổ biến nhất. Không giới hạn số domain. Báo cáo của từng domain được lưu riêng. Audit client mới trong 45 phút thay vì mất cả ngày.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">09</span>Website tiếng Anh dùng được không?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Được. Toàn bộ quy trình đều áp dụng cho tiếng Anh. Phần tích hợp thị trường Việt Nam chỉ là lớp bổ sung, không ảnh hưởng gì đến workflow tiếng Anh.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span><span class="ix">10</span>Sau khi mua thì làm gì đầu tiên?</span><span class="chev">+</span></button>
+        <div class="faq-a"><div class="inner">Nhận link tải và hướng dẫn setup ngay sau khi thanh toán. Cài vào Claude Code, chạy <code style="font-family:var(--f-mono);color:var(--lime)">/setup</code>: xong trong 15 phút. Sau đó đặt lịch gọi 1-1 30 phút. Lệnh đầu tiên nên thử: <code style="font-family:var(--f-mono);color:var(--lime)">/audit yoursite.com</code>.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="cta">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="pill"><span class="dot"></span> 990,000 VNĐ · Một lần · Không subscription</span>
+      <h2>Nếu bạn đang dành cả buổi sáng để làm những việc<br><span style="color:var(--lime)">đáng lẽ xong trong 20 phút:</span><br>đây là lúc thay đổi cách làm.</h2>
+      <p>SEO Agent Kit chạy trong Claude Code và cần tài khoản Claude Pro hoặc Max plan của Anthropic.</p>
+      <div class="hero-cta" style="justify-content:center;">
+        <a href="#pricing" class="btn btn-primary btn-lg">Sở hữu SEO Agent Kit <span class="arrow">→</span></a>
+        <a href="#faq" class="btn btn-ghost btn-lg">Xem FAQ trước</a>
+      </div>
+      <div class="cta-meta-bar">
+        <span>🛡️ Bảo đảm hoàn tiền 7 ngày</span>
+        <span>·</span>
+        <span>🔄 Cập nhật trọn đời</span>
+        <span>·</span>
+        <span>💬 Hỗ trợ Telegram trọn đời</span>
+        <span>·</span>
+        <span>📞 30 phút setup 1-1</span>
+        <span>·</span>
+        <span>🌐 Không giới hạn domain</span>
+      </div>
+      <p style="color:var(--text-dim);font-size:14px;margin-top:20px;">Mình đồng hành customize agents và skills cho đến khi bạn tự chạy được trên dự án.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap" style="text-align:center;">
+    <p style="color:var(--text-dim);font-size:13px;font-family:var(--f-mono);line-height:2;margin:0;">
+      © 2026 SEO Agent Kit · bởi Truyen Nguyen<br>
+      Liên hệ: <a href="mailto:truyennguyendavis@gmail.com" style="color:var(--lime);text-decoration:none;">truyennguyendavis@gmail.com</a><br>
+      Sản phẩm độc lập, không liên kết với Anthropic.
+    </p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" aria-label="Lên đầu trang">▲</button>
+
+
+<script>
+/* ===========================================================
+   SEO Agent Kit — interactivity
+   =========================================================== */
+
+/* ---------- Scroll reveal ---------- */
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+/* ---------- 3D tilt cards ---------- */
+document.querySelectorAll(".tilt").forEach((el) => {
+  let raf = null;
+  el.addEventListener("mousemove", (e) => {
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    const rx = ((y / rect.height) - 0.5) * -6;
+    const ry = ((x / rect.width)  - 0.5) *  8;
+    el.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+    el.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`;
+    });
+  });
+  el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+});
+
+/* ---------- FAQ accordion ---------- */
+function initAccordion(selector, openClass) {
+  document.querySelectorAll(selector).forEach((item) => {
+    const q = item.querySelector("button");
+    q.addEventListener("click", () => {
+      const isOpen = item.classList.contains(openClass);
+      document.querySelectorAll(selector).forEach((x) => x.classList.remove(openClass));
+      if (!isOpen) item.classList.add(openClass);
+    });
+  });
+}
+initAccordion(".faq-item", "open");
+initAccordion(".skill-item", "open");
+/* Agent grid: allow multiple open, no auto-close */
+document.querySelectorAll(".agent-item").forEach(function(item) {
+  item.querySelector("button").addEventListener("click", function() {
+    item.classList.toggle("open");
+  });
+});
+
+/* ---------- Stats counter ---------- */
+function animateCount(el) {
+  const target = parseFloat(el.parentElement.dataset.count);
+  const isInt = Number.isInteger(target);
+  const dur = 1400, start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = target * eased;
+    el.textContent = isInt ? Math.round(val).toLocaleString("en-US") : val.toFixed(1);
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const statIO = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) {
+      const counter = e.target.querySelector(".counter");
+      if (counter && !counter.dataset.done) { counter.dataset.done = "1"; animateCount(counter); }
+    }
+  }
+}, { threshold: 0.5 });
+document.querySelectorAll(".stat").forEach((s) => statIO.observe(s));
+
+/* ---------- Terminal typing animation ---------- */
+const termBody = document.getElementById("term-body");
+const TERM_SCRIPT = [
+  { type: "input", text: '<span class="term-prompt"></span><span class="term-cmd">/write</span> <span class="term-str">"digital marketing vietnam"</span>', delay: 500 },
+  { type: "out", html: '<span class="term-c">→ Blog Writer Agent · phân tích SERP · top 10 đối thủ</span>', delay: 220 },
+  { type: "out", html: '<span class="term-c">→ Xây outline · viết bài đầy đủ · AI citation signals</span>', delay: 260 },
+  { type: "out", html: '<span class="term-ok">✓</span>  Bài blog 1.800 từ · E-E-A-T · CTAs · anti-AI patterns', delay: 80 },
+  { type: "out", html: '<span class="term-ok">✓</span>  Đã lưu <span class="term-info">outputs/blog-digital-marketing-vietnam.md</span> <span class="term-c">(20 phút)</span>', delay: 380 },
+  { type: "pause", delay: 400 },
+  { type: "input", text: '<span class="term-prompt"></span><span class="term-cmd">/audit</span> <span class="term-str">yoursite.com</span>', delay: 420 },
+  { type: "out", html: '<span class="term-c">→ Audit Agent · điều phối 3 agents chạy song song</span>', delay: 220 },
+  { type: "out", html: '<span class="term-warn">⚠</span>  17 lỗi kỹ thuật · 8 trang thiếu schema · LCP 3.2s', delay: 260 },
+  { type: "out", html: '<span class="term-ok">✓</span>  <b>Health score: 73/100</b> · fix theo thứ tự impact', delay: 80 },
+  { type: "out", html: '<span class="term-ok">✓</span>  Đã lưu <span class="term-info">outputs/yoursite.com/audit-report.md</span> <span class="term-c">(45 phút)</span>', delay: 380 },
+  { type: "pause", delay: 400 },
+  { type: "input", text: '<span class="term-prompt"></span><span class="term-cmd">/geo</span> <span class="term-str">yoursite.com</span>', delay: 420 },
+  { type: "out", html: '<span class="term-c">→ GEO Agent · kiểm tra 6 tín hiệu AI citation readiness</span>', delay: 220 },
+  { type: "out", html: '<span class="term-warn">⚠</span>  Chưa có llms.txt · passage quá dài (430 words, cần 134–167)', delay: 200 },
+  { type: "out", html: '<span class="term-ok">✓</span>  Gợi ý: FAQ schema · passage tối ưu · primary-source data', delay: 80 },
+  { type: "out", html: '<span class="term-ok">✓</span>  Đã lưu <span class="term-info">outputs/yoursite.com/geo-report.md</span> <span class="term-c">(20 phút)</span>', delay: 380 },
+  { type: "pause", delay: 350 },
+  { type: "input", text: '<span class="term-prompt"></span><span class="term-cmd">/report</span> <span class="term-str">weekly yoursite.com</span>', delay: 380 },
+  { type: "out", html: '<span class="term-c">→ Report Agent · GSC + GA4 + rankings + backlinks</span>', delay: 240 },
+  { type: "out", html: '<span class="term-ok">✓</span>  Traffic +12% · 3 từ khóa lên top 10 · 5 backlink mới', delay: 280 },
+  { type: "out", html: '<span class="term-ok">✓</span>  Đã lưu <span class="term-info">outputs/yoursite.com/weekly-2026-05-26.md</span> <span class="term-c">(15 phút)</span>', delay: 200 },
+  { type: "out", html: '', delay: 100 },
+  { type: "out", html: '<span class="term-ok">────────────────────────────────────────────</span>', delay: 80 },
+  { type: "out", html: '<span class="term-ok">✓</span>  SEO Agent Kit · 24 agents · 41 skills · 40 commands', delay: 200 },
+];
+
+let cursorEl = null;
+function appendLine(html) {
+  const line = document.createElement("div");
+  line.className = "term-line"; line.innerHTML = html;
+  termBody.appendChild(line); trimOverflow(); return line;
+}
+function trimOverflow() {
+  let safety = 200;
+  while (termBody.firstElementChild && safety-- > 0) {
+    const last = termBody.lastElementChild;
+    if (last.offsetTop + last.offsetHeight <= termBody.clientHeight - 56) break;
+    termBody.removeChild(termBody.firstElementChild);
+  }
+}
+function placeCursor(lineEl) {
+  if (cursorEl) cursorEl.remove();
+  cursorEl = document.createElement("span");
+  cursorEl.className = "cursor"; lineEl.appendChild(cursorEl);
+}
+async function playInput(item) {
+  const line = appendLine(item.text); placeCursor(line);
+  await new Promise((r) => setTimeout(r, item.delay || 300));
+}
+async function playOut(item) {
+  appendLine(item.html);
+  await new Promise((r) => setTimeout(r, item.delay || 200));
+}
+async function playScript() {
+  for (const item of TERM_SCRIPT) {
+    if (item.type === "input") await playInput(item);
+    else if (item.type === "out") await playOut(item);
+    else if (item.type === "pause") await new Promise((r) => setTimeout(r, item.delay));
+  }
+  await new Promise((r) => setTimeout(r, 4000));
+  termBody.innerHTML = ""; playScript();
+}
+let kicked = false;
+const termIO = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) { if (!kicked) { kicked = true; setTimeout(playScript, 600); } termIO.disconnect(); }
+  }
+}, { threshold: 0.2 });
+if (termBody) termIO.observe(termBody);
+
+/* ---------- Mobile nav ---------- */
+(function() {
+  const hamburger = document.getElementById("nav-hamburger");
+  const mobileNav = document.getElementById("nav-mobile");
+  if (!hamburger || !mobileNav) return;
+  function close() {
+    hamburger.classList.remove("open");
+    hamburger.setAttribute("aria-expanded", "false");
+    mobileNav.classList.remove("open");
+    mobileNav.setAttribute("aria-hidden", "true");
+  }
+  hamburger.addEventListener("click", function() {
+    const isOpen = mobileNav.classList.toggle("open");
+    hamburger.classList.toggle("open");
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+    mobileNav.setAttribute("aria-hidden", String(!isOpen));
+  });
+  mobileNav.querySelectorAll("a").forEach(function(a) { a.addEventListener("click", close); });
+  document.addEventListener("click", function(e) {
+    if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) close();
+  });
+})();
+
+/* ---------- Smooth anchor scroll ---------- */
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener("click", (e) => {
+    const id = a.getAttribute("href").slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 60, behavior: "smooth" });
+  });
+});
+
+/* ---------- Back to top ---------- */
+(function() {
+  const btn = document.getElementById("back-to-top");
+  window.addEventListener("scroll", function() {
+    btn.classList.toggle("visible", window.scrollY > 500);
+  }, { passive: true });
+  btn.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
